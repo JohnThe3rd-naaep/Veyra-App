@@ -2,6 +2,19 @@ name: Build Veyra iOS IPA (unsigned)
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish the IPA to GitHub Releases"
+        type: boolean
+        default: false
+      tag:
+        description: "Release tag (used when publishing)"
+        type: string
+        required: false
+        default: "veyra-v3.2.2"
+
+permissions:
+  contents: write
 
 jobs:
   ios-unsigned:
@@ -60,3 +73,32 @@ jobs:
           name: veyra-ios-ipa
           path: dist/Veyra-iOS-unsigned.ipa
           if-no-files-found: error
+
+  publish-release:
+    needs: ios-unsigned
+    if: inputs.publish_release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download IPA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: veyra-ios-ipa
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Veyra ${{ inputs.tag }}"
+          body: |
+            Veyra for iOS (unsigned IPA), built from commit `${{ github.sha }}`.
+
+            - App name: **Veyra** (purple / black theme, new V ribbon logo)
+            - Bundle ID: `com.johnthe3rd.veyra`
+            - Credits: **JohnThe3rd** and **@naaepx on X**
+            - Based on AnymeX by Ryan Yuuki (MIT License)
+
+            **Install:** This IPA is unsigned — sign it with your own certificate using AltStore, SideStore, Sideloadly, Feather, or ESign.
+          files: dist/Veyra-iOS-unsigned.ipa
+          overwrite_files: true
