@@ -1,11 +1,11 @@
 {
-     "name": "AnymeX",
-     "short_name": "AnymeX",
+     "name": "Veyra",
+     "short_name": "Veyra",
      "start_url": ".",
      "display": "standalone",
-     "background_color": "#0175C2",
-     "theme_color": "#0175C2",
-     "description": "A new Flutter project.",
+     "background_color": "#07060B",
+     "theme_color": "#7C5CFF",
+     "description": "Veyra - anime & manga tracker (a fork of AnymeX).",
      "orientation": "portrait-primary",
      "prefer_related_applications": false,
      "icons": [

@@ -436,8 +436,8 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
         'token': _token.value,
         'properties': {
           '\$os': Platform.operatingSystem,
-          '\$browser': 'AnymeX',
-          '\$device': 'AnymeX Mobile',
+          '\$browser': 'Veyra',
+          '\$device': 'Veyra Mobile',
         },
         'presence': {
           'status': 'online',
@@ -653,7 +653,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
             'activities': [
               {
                 'application_id': _applicationId,
-                'name': 'AnymeX',
+                'name': 'Veyra',
                 'type': 3, // Watching
                 'details': detailsText,
                 'state': stateText,
@@ -666,16 +666,16 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                   'large_image': largeImg,
                   'large_text': animeTitle,
                   'small_image': smallImg,
-                  'small_text': 'AnymeX',
+                  'small_text': 'Veyra',
                 },
                 'buttons': [
                   'View Anime',
-                  'Watch on AnymeX',
+                  'Watch on Veyra',
                 ],
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/RyanYuuki/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
                   ],
                 }
               }
@@ -705,13 +705,13 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
               ),
               smallAsset: DiscordAsset(
                 key: smallImg,
-                text: 'AnymeX',
+                text: 'Veyra',
               ),
               buttons: [
                 DiscordButton(label: 'View Anime', url: anilistUrl),
                 const DiscordButton(
-                  label: 'Watch on AnymeX',
-                  url: 'https://github.com/RyanYuuki/AnymeX/',
+                  label: 'Watch on Veyra',
+                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
                 ),
               ],
             ),
@@ -775,7 +775,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
             'activities': [
               {
                 'application_id': _applicationId,
-                'name': 'AnymeX',
+                'name': 'Veyra',
                 'type': 3, // Watching
                 'details': detailsText,
                 'state': stateText,
@@ -783,16 +783,16 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                   'large_image': largeImg,
                   'large_text': animeTitle,
                   'small_image': smallImg,
-                  'small_text': 'AnymeX',
+                  'small_text': 'Veyra',
                 },
                 'buttons': [
                   'View Anime',
-                  'Watch on AnymeX',
+                  'Watch on Veyra',
                 ],
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/RyanYuuki/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
                   ],
                 }
               }
@@ -816,13 +816,13 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
               ),
               smallAsset: DiscordAsset(
                 key: smallImg,
-                text: 'AnymeX',
+                text: 'Veyra',
               ),
               buttons: [
                 DiscordButton(label: 'View Anime', url: anilistUrl),
                 const DiscordButton(
-                  label: 'Watch on AnymeX',
-                  url: 'https://github.com/RyanYuuki/AnymeX/',
+                  label: 'Watch on Veyra',
+                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
                 ),
               ],
             ),
@@ -912,7 +912,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
             'activities': [
               {
                 'application_id': _applicationId,
-                'name': 'AnymeX',
+                'name': 'Veyra',
                 'type': 0, // Playing
                 'details': detailsText,
                 'state': stateText,
@@ -920,16 +920,16 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                   'large_image': largeImg,
                   'large_text': mangaTitle,
                   'small_image': smallImg,
-                  'small_text': 'AnymeX',
+                  'small_text': 'Veyra',
                 },
                 'buttons': [
                   'View Manga',
-                  'Read on AnymeX',
+                  'Read on Veyra',
                 ],
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/RyanYuuki/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
                   ],
                 }
               }
@@ -953,13 +953,13 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
               ),
               smallAsset: DiscordAsset(
                 key: smallImg,
-                text: 'AnymeX',
+                text: 'Veyra',
               ),
               buttons: [
                 DiscordButton(label: 'View Manga', url: anilistUrl),
                 const DiscordButton(
-                  label: 'Read on AnymeX',
-                  url: 'https://github.com/RyanYuuki/AnymeX/',
+                  label: 'Read on Veyra',
+                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
                 ),
               ],
             ),
@@ -1033,7 +1033,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
             'activities': [
               {
                 'application_id': _applicationId,
-                'name': 'AnymeX',
+                'name': 'Veyra',
                 'type': 0,
                 'details': detailsText,
                 'state': stateText,
@@ -1041,16 +1041,16 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                   'large_image': largeImg,
                   'large_text': mediaTitle,
                   'small_image': smallImg,
-                  'small_text': 'AnymeX',
+                  'small_text': 'Veyra',
                 },
                 'buttons': [
                   'View $type',
-                  '${media.mediaType.isAnime ? 'Watch' : 'Read'} on AnymeX',
+                  '${media.mediaType.isAnime ? 'Watch' : 'Read'} on Veyra',
                 ],
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/RyanYuuki/AnymeX',
+                    'https://github.com/JohnThe3rd-naaep/AnymeX',
                   ],
                 }
               }
@@ -1074,13 +1074,13 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
               ),
               smallAsset: DiscordAsset(
                 key: smallImg,
-                text: 'AnymeX',
+                text: 'Veyra',
               ),
               buttons: [
                 DiscordButton(label: 'View $type', url: anilistUrl),
                 const DiscordButton(
-                  label: 'Watch on AnymeX',
-                  url: 'https://github.com/RyanYuuki/AnymeX/',
+                  label: 'Watch on Veyra',
+                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
                 ),
               ],
             ),
@@ -1126,14 +1126,14 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
       final isDefaultIdle =
           activity == null && details == null && template == 'Browsing \$status';
 
-      final detailsText = activity ?? 'Browsing AnymeX';
+      final detailsText = activity ?? 'Browsing Veyra';
       String? stateText;
       if (!isDefaultIdle) {
         final formattedState = await formatPresenceStringAsync(
           template,
           {
-            '\$status': details ?? activity ?? 'AnymeX',
-            '\$title': activity ?? 'Using AnymeX',
+            '\$status': details ?? activity ?? 'Veyra',
+            '\$title': activity ?? 'Using Veyra',
           },
         );
         if (detailsText.trim().toLowerCase() !=
@@ -1153,20 +1153,20 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
             'activities': [
               {
                 'application_id': _applicationId,
-                'name': 'AnymeX',
+                'name': 'Veyra',
                 'type': 0,
                 'details': detailsText,
                 if (stateText != null) 'state': stateText,
                 'assets': {
                   'large_image': iconImg,
-                  'large_text': 'AnymeX - Anime & Manga',
+                  'large_text': 'Veyra - Anime & Manga',
                 },
                 'buttons': [
-                  'Download AnymeX',
+                  'Download Veyra',
                 ],
                 'metadata': {
                   'button_urls': [
-                    'https://github.com/RyanYuuki/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
                   ],
                 }
               }
@@ -1186,7 +1186,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
               state: stateText,
               largeAsset: DiscordAsset(
                 key: iconImg,
-                text: 'AnymeX - Anime & Manga',
+                text: 'Veyra - Anime & Manga',
               ),
             ),
           );
@@ -1231,7 +1231,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
   }
 
   String _getAppIconUrl() {
-    return 'https://raw.githubusercontent.com/RyanYuuki/AnymeX/main/assets/images/logo.png';
+    return 'https://raw.githubusercontent.com/JohnThe3rd-naaep/AnymeX/main/assets/images/logo.png';
   }
 
   Future<void> pause() async {

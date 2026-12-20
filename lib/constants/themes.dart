@@ -1,7 +1,29 @@
+import 'package:anymex/constants/branding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
-const Color seedColor = Colors.deepPurple;
+const Color seedColor = VeyraBranding.violet;
+
+/// Builds the dark scheme used across Veyra: a violet seed (purple highlights)
+/// with near-black, purple-tinted surfaces.
+ColorScheme darkSchemeFromSeed(
+  Color seed, {
+  DynamicSchemeVariant variant = DynamicSchemeVariant.tonalSpot,
+}) {
+  final base = ColorScheme.fromSeed(
+    seedColor: seed,
+    brightness: Brightness.dark,
+    dynamicSchemeVariant: variant,
+  );
+  return base.copyWith(
+    surface: VeyraBranding.surfaceLow,
+    surfaceContainerLowest: VeyraBranding.black,
+    surfaceContainerLow: VeyraBranding.surfaceLow,
+    surfaceContainer: VeyraBranding.surface,
+    surfaceContainerHigh: VeyraBranding.surfaceHigh,
+    surfaceContainerHighest: VeyraBranding.surfaceHighest,
+  );
+}
 
 ThemeData lightMode = ThemeData(
   useMaterial3: true,
@@ -70,13 +92,9 @@ ThemeData darkMode = ThemeData(
   useMaterial3: true,
   fontFamily: 'Linotte',
   brightness: Brightness.dark,
-  scaffoldBackgroundColor:
-      ColorScheme.fromSeed(brightness: Brightness.dark, seedColor: seedColor)
-          .surface,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: seedColor,
-    brightness: Brightness.dark,
-  ),
+  scaffoldBackgroundColor: VeyraBranding.black,
+  canvasColor: VeyraBranding.black,
+  colorScheme: darkSchemeFromSeed(seedColor),
   textSelectionTheme: TextSelectionThemeData(
     cursorColor: seedColor,
     selectionColor: seedColor.withValues(alpha: 0.35),

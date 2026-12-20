@@ -170,7 +170,7 @@
   "downloadsCompleted": "Completed",
   "downloadsPaused": "Paused",
   "downloadsFailed": "Failed",
-  "onboardingWelcome": "Welcome to AnymeX",
+  "onboardingWelcome": "Welcome to Veyra",
   "onboardingGetStarted": "Get Started",
   "incognitoMode": "Incognito Mode",
   "incognitoEnabled": "Incognito mode enabled",
@@ -251,7 +251,7 @@
   "all": "All",
   "allClearNoReportsToReview": "All clear! No reports to review.",
   "allSources": "All Sources",
-  "allowAnymexToAutomaticallyOpenAnime": "Allow AnymeX to automatically open anime & manga web links",
+  "allowAnymexToAutomaticallyOpenAnime": "Allow Veyra to automatically open anime & manga web links",
   "allowInstallingUpdatesForExtensionsAnd": "Allow installing updates for extensions and app",
   "allowOnlyUsersIFollowTo": "Allow only users I follow to message me.",
   "allowStorageAccessAndSelectDownload": "Allow storage access and select download folder",
@@ -282,7 +282,7 @@
   "announcement": "Announcement",
   "announcementUnavailable": "Announcement unavailable",
   "announcements": "Announcements",
-  "anymexForkOptimisedForTv": "AnymeX fork optimised for TV",
+  "anymexForkOptimisedForTv": "Veyra fork optimised for TV",
   "anymexIs100FreeOpenSource": "AnymeX is 100% free, open-source, and ad-free. Your support directly helps in server costs and active feature development!",
   "anymexIs100FreeOpenSourceAnd": "AnymeX is 100% free, open-source, and ad-free. your support helps keep me motivated to continuously maintain and improve the app!",
   "appCacheExceededThresholdAndWas": "App cache exceeded threshold and was cleared",
@@ -476,7 +476,7 @@
   "commonTags": "Common Tags",
   "commonVoiceActors": "Common Voice Actors",
   "communityDriven": "Community Driven",
-  "communityForksOfAnymex": "Community forks of AnymeX",
+  "communityForksOfAnymex": "Community forks of Veyra",
   "communityLeaderboard": "Community Leaderboard",
   "communityRecommendations": "Community Recommendations",
   "compact": "Compact",
@@ -582,7 +582,7 @@
   "deleteCustomLogo": "Delete Custom Logo",
   "deleteEpisode": "Delete Episode",
   "deleteEpisodeQuestion": "Delete episode?",
-  "deleteEverythingStoredOfAnymexPermanently": "Delete everything stored of AnymeX permanently.",
+  "deleteEverythingStoredOfAnymexPermanently": "Delete everything stored of Veyra permanently.",
   "deleteExtension": "Delete Extension",
   "deleteFont": "Delete Font",
   "deleteHistoryItem": "Delete History Item",
@@ -919,7 +919,7 @@
   "hue": "Hue",
   "ifEnabledAContinueWatchingBar": "If enabled, a continue watching bar will be shown above the bottom navigation bar on the home page.",
   "ifEnabledAllLibraryItemsWill": "If enabled, all library items will be shared across all tracking services.",
-  "ifEnabledAnymexWillAskFor": "If enabled, Anymex will ask for tracking permission if not then it will track by default.",
+  "ifEnabledAnymexWillAskFor": "If enabled, Veyra will ask for tracking permission if not then it will track by default.",
   "ifEnabledYouWillNotGet": "If enabled, you will not get a prompt for enabling adult content on Anilist/MyAnimeList.",
   "ifTemporaryAppCacheReachesThis": "If temporary app cache reaches this size, it will be cleared automatically.",
   "ifYouAreUsingAJson": "If you are using a JSON theme, changes here will not affect player controls. Switch to a built-in theme to apply these settings.",
@@ -927,7 +927,7 @@
   "image": "Image",
   "imageShowsThumbnail": "Image (shows thumbnail)",
   "imageFilterQuality": "Image Filter Quality",
-  "imageSharedFromAnymex": "Image shared from AnymeX",
+  "imageSharedFromAnymex": "Image shared from Veyra",
   "imagesWillBeDownloadedInFull": "Images will be downloaded in full quality. Each chapter is stored in its own folder.",
   "immersiveMode": "Immersive Mode",
   "importLabel": "IMPORT",
@@ -1296,7 +1296,7 @@
   "popularManga": "Popular Manga",
   "posterBlurMode": "Poster Blur Mode",
   "posterBlurScope": "Poster Blur Scope",
-  "poweredByAnimatch16PointCompatibility": "Powered by AniMatch 16-point compatibility analysis in AnymeX",
+  "poweredByAnimatch16PointCompatibility": "Powered by AniMatch 16-point compatibility analysis in Veyra",
   "poweredByCommentumV2AdvancedComment": "Powered by Commentum v2 - Advanced comment system with moderation",
   "preferences": "Preferences",
   "preferencesSystem": "Preferences & System",
@@ -1473,8 +1473,8 @@
   "secondsPerScreenLowerIsFaster": "Seconds per screen (lower is faster)",
   "secondsPerScreenPageLowerIs": "Seconds per screen/page (lower is faster)",
   "securityEncryption": "Security & Encryption",
-  "seePeopleWhoContributedToAnymex": "See people who contributed to AnymeX",
-  "selectAFolderWhereAnymexWill": "Select a folder where AnymeX will save your downloaded anime episodes and manga chapters.",
+  "seePeopleWhoContributedToAnymex": "See people who contributed to Veyra",
+  "selectAFolderWhereAnymexWill": "Select a folder where Veyra will save your downloaded anime episodes and manga chapters.",
   "selectAnAnimeScreenshotToFind": "Select an anime screenshot to find its source",
   "selectAnilistMyanimelistSimklOrExtensions": "Select AniList, MyAnimeList, Simkl, or Extensions mode",
   "selectDataToIncludeInThis": "Select data to include in this backup",
@@ -1514,7 +1514,7 @@
   "shareMatchCard": "Share Match Card",
   "shareProfile": "Share Profile",
   "shareTheSavedLogFileOr": "Share the saved log file or copy its contents.",
-  "sharedFromAnymex": "Shared from AnymeX",
+  "sharedFromAnymex": "Shared from Veyra",
   "showAnimatedEffectOverlaysOnProfile": "Show animated effect overlays on profile banners",
   "showAnimatedFramesAroundUserAvatars": "Show animated frames around user avatars",
   "showBatteryTime": "Show Battery & Time",
@@ -1637,7 +1637,7 @@
   "thisMayTakeUpTo30": "This may take up to 30 seconds",
   "thisMightTakeAFewSeconds": "This might take a few seconds",
   "thisReasonWillBeDeletedImmediately": "This reason will be deleted immediately.",
-  "thisWillPermanentlyDeleteAllData": "This will permanently delete all data stored of AnymeX. This cannot be undone.",
+  "thisWillPermanentlyDeleteAllData": "This will permanently delete all data stored of Veyra. This cannot be undone.",
   "tipYouCanCombineTheseE": "Tip: You can combine these! e.g. **bold and *italic* together**",
   "title": "Title",
   "titleCopied": "Title copied",
@@ -1746,7 +1746,7 @@
   "viewingNovelDetails": "Viewing Novel Details",
   "visibleTabs": "Visible Tabs",
   "visitGithubReleasesPageForChangelogs": "Visit GitHub releases page for changelogs and manual downloads",
-  "visualFromAnymex": "Visual from AnymeX",
+  "visualFromAnymex": "Visual from Veyra",
   "voiceActors": "Voice Actors",
   "voicedCharacters": "Voiced Characters",
   "volumeButtonScrolling": "Volume Button Scrolling",
@@ -1767,9 +1767,9 @@
   "watchTogetherPolicy": "Watch Together Policy",
   "watchingAnime": "Watching Anime",
   "watchingAnimePhrasing": "Watching Anime Phrasing",
-  "welcomeToAnymex": "Welcome to AnymeX",
+  "welcomeToAnymex": "Welcome to Veyra",
   "whatsOnYourMind": "What's on your mind?",
-  "whenEnabledAnymexSavesLogsLocally": "When enabled, AnymeX saves logs locally until disabled.",
+  "whenEnabledAnymexSavesLogsLocally": "When enabled, Veyra saves logs locally until disabled.",
   "whyAreYouRecommendingThisMin": "Why are you recommending this? (min 30 chars)",
   "whyIsThisUnderratedMin30": "Why is this underrated? (min 30 chars)",
   "windowsAudioSessionApi": "Windows Audio Session API",
@@ -1803,7 +1803,7 @@
   "anilist": "AniList",
   "anilist2": "Anilist",
   "animatch": "AniMatch",
-  "anymex": "AnymeX",
+  "anymex": "Veyra",
   "appleCoreaudioApi": "Apple CoreAudio API",
   "areYouSure": "Are you sure?",
   "aspectRatio": "Aspect Ratio",
@@ -1936,7 +1936,7 @@
   "castToDevice2": "Cast to device",
   "chatModeration": "Chat Moderation",
   "chooseASubtitleFileFromYour": "Choose a subtitle file from your device (.srt, .vtt, .ass, .ssa)",
-  "chooseHowToApplyTheSelected": "Choose how to apply the selected JSON file to your AnymeX cloud gist.",
+  "chooseHowToApplyTheSelected": "Choose how to apply the selected JSON file to your Veyra cloud gist.",
   "chromaUpscaler": "Chroma Upscaler",
   "cloudTools": "Cloud Tools",
   "code": "Code",
@@ -1968,14 +1968,14 @@
   "debandThreshold": "Deband Threshold",
   "decreaseAutoScrollSpeed": "Decrease auto-scroll speed",
   "decreaseFontSize": "Decrease Font Size",
-  "deleteAnymexSyncGist": "Delete AnymeX Sync Gist?",
+  "deleteAnymexSyncGist": "Delete Veyra Sync Gist?",
   "deleteCloudGist": "Delete Cloud Gist",
   "deleteCommentMod": "Delete Comment (Mod)",
   "details": "Details",
   "dictionary": "Dictionary",
   "differenceFromOwnMeanScore": "Difference from own Mean Score",
   "disableChat": "Disable Chat",
-  "disconnectThisGithubAccountFromAnymex": "Disconnect this GitHub account from AnymeX",
+  "disconnectThisGithubAccountFromAnymex": "Disconnect this GitHub account from Veyra",
   "displayPagesInBlackWhite": "Display pages in black & white",
   "downloading": "Downloading…",
   "downscaler": "Downscaler",
@@ -2075,7 +2075,7 @@
   "onlyHostAndCoHostsCan": "Only host and co-hosts can send messages",
   "opacity": "Opacity",
   "openInBrowser2": "Open in browser",
-  "openYourAnymexSyncGistOn": "Open your AnymeX sync gist on GitHub",
+  "openYourAnymexSyncGistOn": "Open your Veyra sync gist on GitHub",
   "openingInExternalPlayer": "Opening in external player...",
   "orTypeCustomTag": "Or type custom tag...",
   "otherUpper": "OTHER",
@@ -2088,7 +2088,7 @@
   "passwordIfRequired": "Password (if required)",
   "pasteDirectGifOrImageUrl": "Paste direct GIF or image URL...",
   "paypalMeReyyuukiCardsPaypalBalance": "paypal.me/reyyuuki • Cards & PayPal Balance",
-  "permanentlyRemoveAnymexSyncData": "Permanently remove AnymeX sync data",
+  "permanentlyRemoveAnymexSyncData": "Permanently remove Veyra sync data",
   "pictureShaders": "Picture & shaders",
   "pitch": "Pitch",
   "playbackIsLockedToTheHost": "Playback is locked to the host",
@@ -2181,7 +2181,7 @@
   "textToSpeech": "Text-to-Speech",
   "theCreatorOfThisCommentDiscussion": "The creator of this comment discussion thread.",
   "theresASmallSparkOfAgreement": "There’s a small spark of agreement.",
-  "thisPermanentlyDeletesYourAnymexCloud": "This permanently deletes your AnymeX cloud progress gist from GitHub and cannot be undone.",
+  "thisPermanentlyDeletesYourAnymexCloud": "This permanently deletes your Veyra cloud progress gist from GitHub and cannot be undone.",
   "toPrevNextChapter": "To Prev/Next Chapter",
   "topL": "Top-L",
   "topR": "Top-R",
@@ -2620,8 +2620,8 @@
       }
     }
   },
-  "pageSavedToPicturesAnymex": "Page saved to Pictures/AnymeX",
-  "pageSavedToAnymex": "Page saved to {path}/AnymeX",
+  "pageSavedToPicturesAnymex": "Page saved to Pictures/Veyra",
+  "pageSavedToAnymex": "Page saved to {path}/Veyra",
   "@pageSavedToAnymex": {
     "placeholders": {
       "path": {
@@ -2802,7 +2802,7 @@
   },
   "join": "Join →",
   "full": "Full",
-  "savedToPicturesAnymex": "Saved to Pictures/AnymeX/{fileName}",
+  "savedToPicturesAnymex": "Saved to Pictures/Veyra/{fileName}",
   "@savedToPicturesAnymex": {
     "placeholders": {
       "fileName": {
@@ -2810,7 +2810,7 @@
       }
     }
   },
-  "savedToDownloadsAnymex": "Saved to Downloads/AnymeX/{fileName}",
+  "savedToDownloadsAnymex": "Saved to Downloads/Veyra/{fileName}",
   "@savedToDownloadsAnymex": {
     "placeholders": {
       "fileName": {
@@ -2818,7 +2818,7 @@
       }
     }
   },
-  "savedToAnymex": "Saved to {path}/AnymeX",
+  "savedToAnymex": "Saved to {path}/Veyra",
   "@savedToAnymex": {
     "placeholders": {
       "path": {
@@ -3672,7 +3672,7 @@
   },
   "fontLibrary": "Font Library",
   "linotte": "Linotte",
-  "defaultGeometricRoundedFontDesignedFor": "Default geometric rounded font designed for AnymeX",
+  "defaultGeometricRoundedFontDesignedFor": "Default geometric rounded font designed for Veyra",
   "systemFont": "System Font",
   "useYourDeviceOsDefaultSystem": "Use your device OS default system typeface",
   "loadYourOwnTtfOrOtf": "Load your own .ttf or .otf typography files",
@@ -3883,8 +3883,8 @@
   },
   "syncAlreadyInProgress": "Sync already in progress.",
   "anotherSyncActionIsAlreadyIn": "Another sync action is already in progress.",
-  "noAnymexSyncGistFoundTo": "No AnymeX sync gist found to delete.",
-  "noAnymexSyncGistFoundInitialize": "No AnymeX sync gist found. Initialize first.",
+  "noAnymexSyncGistFoundTo": "No Veyra sync gist found to delete.",
+  "noAnymexSyncGistFoundInitialize": "No Veyra sync gist found. Initialize first.",
   "githubGistSync": "GitHub Gist Sync",
   "manage": "Manage",
   "manageGithubGistSync": "Manage GitHub Gist Sync",
@@ -4044,8 +4044,8 @@
     }
   },
   "shareWithYourSelectedTrackingService": "Share with your selected tracking service",
-  "shareAnymexLink": "Share AnymeX link",
-  "opensDirectlyInAnymex": "Opens directly in AnymeX",
+  "shareAnymexLink": "Share Veyra link",
+  "opensDirectlyInAnymex": "Opens directly in Veyra",
   "newCommentsRepliesAndEdits": "New comments, replies, and edits",
   "upvotesAndDownvotesOnYourComments": "Upvotes and downvotes on your comments",
   "warningsMutesBansAndModerationActions": "Warnings, mutes, bans, and moderation actions",
@@ -4071,7 +4071,7 @@
   "failedToPostStory": "Failed to post story",
   "whatsOnYourMindAniList": "What's on your mind? (Posts as text activity on AniList)",
   "anilistActivity": "AniList activity",
-  "viewInAnymex": "View in AnymeX",
+  "viewInAnymex": "View in Veyra",
   "viewDiscussion": "View Discussion",
   "sendAReaction": "Send a reaction",
   "statusUpdate": "Status update",
@@ -4242,8 +4242,8 @@
   "detectedCloudflareProtectionTapTo": "⚠️ Detected Cloudflare protection (Tap to solve)",
   "pleasePasteTheTokenFrom": "Please paste the token from the browser",
   "saveBackupFile": "Save Backup File",
-  "selectAnymexBackupFile": "Select Anymex Backup File",
-  "unsupportedFormatPleaseSelectAn": "Unsupported format. Please select an AnymeX, Aniyomi, Mihon, or Kotatsu backup",
+  "selectAnymexBackupFile": "Select Veyra Backup File",
+  "unsupportedFormatPleaseSelectAn": "Unsupported format. Please select a Veyra, Aniyomi, Mihon, or Kotatsu backup",
   "exportGithubGistJson": "Export GitHub Gist JSON",
   "youWillLeaveTheRoom": "You will leave the room and stop watching with everyone.",
   "openings": "Openings",
@@ -4840,7 +4840,7 @@
   },
   "liveNovelPreview": "Live Novel Preview",
   "enableHorizontalSwipeNavigationIn": "Enable horizontal swipe navigation in novel reader",
-  "ifEnabledAnymexWillAsk": "If enabled, AnymeX will ask before updating your tracking progress; otherwise it tracks automatically.",
+  "ifEnabledAnymexWillAsk": "If enabled, Veyra will ask before updating your tracking progress; otherwise it tracks automatically.",
   "areYouSureYouWant4": "Are you sure you want to uninstall {name}? This will delete the downloaded binary.",
   "@areYouSureYouWant4": {
     "placeholders": {
@@ -5594,7 +5594,7 @@
   "addingEllipsis": "Adding...",
   "defaultLinotte": "Default (Linotte)",
   "theQuickBrownFox": "The Quick Brown Fox",
-  "fontPreviewParagraph": "Jumped over the lazy dog. AnymeX gives you rich, adaptive typography with system-wide live text scaling and crisp rendering.",
+  "fontPreviewParagraph": "Jumped over the lazy dog. Veyra gives you rich, adaptive typography with system-wide live text scaling and crisp rendering.",
   "defaultAppDocuments": "Default (App Documents)",
   "noLogsMatchQuery": "No logs match \"{query}\"",
   "@noLogsMatchQuery": {
@@ -6776,7 +6776,7 @@
   "alignCenter": "Center",
   "alignJustify": "Justify",
   "zeroKbPerSec": "0 KB/s",
-  "anymexDownloads": "AnymeX Downloads",
+  "anymexDownloads": "Veyra Downloads",
   "persistentBackgroundDownloadingService": "Persistent background downloading service.",
   "startingBackgroundService": "Starting background service...",
   "sourceNotFoundResumingScrape": "Source not found for resuming scrape",
@@ -7255,7 +7255,7 @@
   "tapToCollapseScoringDetails": "Tap to collapse scoring details and rank guide",
   "learnHowCompatibilityCalculated": "Learn how compatibility is calculated.",
   "compatibilityScoringExplanation": "Set overlaps use cube-root exponential scaling (1/3), decade proportions are adjusted for personal baseline mean score deviation, and weights are dynamically distributed.",
-  "compatibilityShareMessage": "{name1} ❤️ {name2} | Compatibility: {percentage}% (Rank {rank})\nCheck Compatibility: {shareUrl}\nCalculated with AnymeX",
+  "compatibilityShareMessage": "{name1} ❤️ {name2} | Compatibility: {percentage}% (Rank {rank})\nCheck Compatibility: {shareUrl}\nCalculated with Veyra",
   "@compatibilityShareMessage": {
     "placeholders": {
       "name1": {
@@ -7304,7 +7304,7 @@
       }
     }
   },
-  "checkOnAnymeXUrl": "Check on AnymeX: {shareUrl}",
+  "checkOnAnymeXUrl": "Check on Veyra: {shareUrl}",
   "@checkOnAnymeXUrl": {
     "placeholders": {
       "shareUrl": {
@@ -7843,7 +7843,7 @@
       }
     }
   },
-  "deletedSyncGistIn": "Deleted AnymeX sync gist in {time}.",
+  "deletedSyncGistIn": "Deleted Veyra sync gist in {time}.",
   "@deletedSyncGistIn": {
     "placeholders": {
       "time": {
@@ -8473,7 +8473,7 @@
     }
   },
   "trackingLinkUnavailable": "Tracking link unavailable for this media.",
-  "anymexLinkUnavailable": "AnymeX link unavailable for this media.",
+  "anymexLinkUnavailable": "Veyra link unavailable for this media.",
   "trackingLabel": "Tracking",
   "airingAnime": "Airing Anime",
   "socialAndActivity": "Social & Activity",

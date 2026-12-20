@@ -1,6 +1,6 @@
 name: anymex
-description: "An Multiservice Tracking Client"
-publish_to: "https://github.com/RyanYuuki/AnymeX"
+description: "Veyra - a purple/black themed fork of AnymeX (multiservice anime & manga tracker)"
+publish_to: "https://github.com/JohnThe3rd-naaep/AnymeX"
 version: 3.2.2+44
 
 environment:

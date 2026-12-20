@@ -271,7 +271,7 @@ class GistSyncService {
         Uri.parse('$_apiBase/gists'),
         _headers,
         body: json.encode({
-          'description': 'AnymeX progress sync',
+          'description': 'Veyra progress sync',
           'public': false,
           'files': {
             _fileName: {'content': '{}'},

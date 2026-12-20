@@ -729,7 +729,7 @@ class PlayerController extends GetxController with WidgetsBindingObserver {
           ? Get.context!.l10n.epColonTitle('$epNum', epTitle)
           : 'Episode $epNum';
       final artworkUrl = isOffline.value
-          ? 'https://raw.githubusercontent.com/RyanYuuki/AnymeX/refs/heads/main/assets/images/logo.png'
+          ? 'https://raw.githubusercontent.com/JohnThe3rd-naaep/AnymeX/refs/heads/main/assets/images/logo.png'
           : (anilistData.cover ?? anilistData.poster);
 
       await FlutterMediaSessionPlatform.instance.updateMetadata(

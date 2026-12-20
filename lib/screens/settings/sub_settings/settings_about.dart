@@ -1,3 +1,4 @@
+import 'package:anymex/constants/branding.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/settings.dart';
 import 'package:anymex/screens/other_features.dart';
@@ -114,9 +115,9 @@ class _AboutPageState extends State<AboutPage> {
                                           ? '${snapshot.data!.version}+${snapshot.data!.buildNumber}'
                                           : '';
                                       return ProfileInfo(
-                                        username: "AnymeX",
+                                        username: VeyraBranding.appName,
                                         version: "v$version",
-                                        subtitle: "",
+                                        subtitle: VeyraBranding.tagline,
                                       );
                                     },
                                   ),
@@ -137,6 +138,29 @@ class _AboutPageState extends State<AboutPage> {
                                             'https://github.com/RyanYuuki');
                                       },
                                       icon: const Icon(Iconsax.code5),
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ),
+                                  InfoCard(
+                                    onTap: () async {
+                                      await launchUrlHelper(
+                                          VeyraBranding.githubUrl);
+                                    },
+                                    leading: const CircleAvatar(
+                                      backgroundColor: VeyraBranding.violet,
+                                      child: Icon(Icons.person_rounded,
+                                          color: Colors.white),
+                                    ),
+                                    title: 'Veyra maintainer',
+                                    subtitle:
+                                        '${VeyraBranding.maintainer} · ${VeyraBranding.xHandle} on X',
+                                    trailing: IconButton(
+                                      onPressed: () async {
+                                        await launchUrlHelper(
+                                            VeyraBranding.xUrl);
+                                      },
+                                      icon: const Icon(
+                                          Icons.alternate_email_rounded),
                                       color: theme.colorScheme.primary,
                                     ),
                                   ),
@@ -190,6 +214,14 @@ class _AboutPageState extends State<AboutPage> {
                         items: [
                           CustomListTile(
                             onTap: () async {
+                              await launchUrlHelper(VeyraBranding.xUrl);
+                            },
+                            leading: const Icon(Icons.alternate_email_rounded),
+                            title: 'X · ${VeyraBranding.xHandle}',
+                            subtitle: 'Updates from ${VeyraBranding.maintainer}',
+                          ),
+                          CustomListTile(
+                            onTap: () async {
                               await launchUrlHelper(
                                   Get.find<Settings>().telegramUrl.value);
                             },
@@ -230,8 +262,7 @@ class _AboutPageState extends State<AboutPage> {
                         items: [
                           CustomListTile(
                             onTap: () async {
-                              await launchUrlHelper(
-                                  'https://github.com/RyanYuuki/AnymeX');
+                              await launchUrlHelper(VeyraBranding.githubUrl);
                             },
                             leading: const Icon(HugeIcons.strokeRoundedGithub),
                             title: context.l10n.github,
@@ -258,7 +289,7 @@ class _AboutPageState extends State<AboutPage> {
                           CustomListTile(
                             onTap: () async {
                               await launchUrlHelper(
-                                  'https://github.com/RyanYuuki/AnymeX/issues');
+                                  '${VeyraBranding.githubUrl}/issues');
                             },
                             leading: const Icon(Icons.bug_report),
                             title: context.l10n.featuresIssues,

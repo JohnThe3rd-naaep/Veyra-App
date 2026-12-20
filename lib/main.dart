@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:anymex/constants/branding.dart';
+import 'package:anymex/screens/onboarding/veyra_credits_dialog.dart';
 import 'package:anymex/services/background/anilist_background_sync.dart';
 import 'package:anymex/screens/downloads/controller/download_search_controller.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_badge.dart';
@@ -471,7 +473,7 @@ class _MainAppState extends State<MainApp> {
         child: GetMaterialApp(
           scrollBehavior: MyCustomScrollBehavior(),
           debugShowCheckedModeBanner: false,
-          title: "AnymeX",
+          title: VeyraBranding.appName,
           localizationsDelegates: const [
             ...AppLocalizations.localizationsDelegates,
             EnglishMaterialDelegate(),
@@ -613,7 +615,30 @@ class _FilterScreenState extends State<FilterScreen> {
       settings.checkForUpdates(context);
       settings.showWelcomeDialog(context);
       _checkVersionChangelog(context);
+      _scheduleVeyraCredits();
     });
+  }
+
+  /// Shows the Veyra credits popup (credits to JohnThe3rd and @naaepx on X)
+  /// once per credits version, after onboarding / startup dialogs close.
+  Future<void> _scheduleVeyraCredits() async {
+    if (General.veyraCreditsSeenVersion.get<String>('') ==
+        VeyraBranding.creditsVersion) {
+      return;
+    }
+    for (var attempt = 0; attempt < 60; attempt++) {
+      await Future.delayed(const Duration(milliseconds: 500));
+      if (!mounted) return;
+      if (General.isFirstTime.get<bool>(true)) continue;
+      if (General.veyraCreditsSeenVersion.get<String>('') ==
+          VeyraBranding.creditsVersion) {
+        return;
+      }
+      final navigator = Navigator.of(context, rootNavigator: true);
+      if (navigator.canPop()) continue;
+      await showVeyraCreditsDialog(context);
+      return;
+    }
   }
 
   VoidCallback? _unregisterShortcuts;

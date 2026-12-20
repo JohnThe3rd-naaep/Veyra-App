@@ -97,7 +97,7 @@ void showWelcomeDialogg(BuildContext context) {
   showGeneralDialog(
     context: context,
     barrierDismissible: true,
-    barrierLabel: "Welcome To AnymeX",
+    barrierLabel: "Welcome To Veyra",
     pageBuilder: (context, animation1, animation2) {
       final RxBool storagePermissionGranted = false.obs;
       final RxBool installPermissionGranted = false.obs;

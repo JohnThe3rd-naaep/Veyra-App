@@ -22,11 +22,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 
 class UpdateManager {
+  // Veyra fork: updates are checked against the fork's own GitHub releases.
   static const String _stableRepoUrl =
-      'https://api.github.com/repos/RyanYuuki/AnymeX/releases/latest';
+      'https://api.github.com/repos/JohnThe3rd-naaep/AnymeX/releases/latest';
 
   static const String _betaRepoUrl =
-      'https://api.github.com/repos/Shebyyy/AnymeX-Preview/releases/latest';
+      'https://api.github.com/repos/JohnThe3rd-naaep/AnymeX/releases/latest';
 
   String getDownloadUrlByArch(List<dynamic> assets, String arch) {
     for (var asset in assets) {
@@ -45,8 +46,9 @@ class UpdateManager {
       '### What\'s New in v1.3.0\n'
           '- **Universal Video Casting**: Cast videos to Smart TVs, Chromecast, and PCs.\n',
       {
-        'android_arm64': 'https://github.com/RyanYuuki/AnymeX/releases',
-        'android_universal': 'https://github.com/RyanYuuki/AnymeX/releases',
+        'android_arm64': 'https://github.com/JohnThe3rd-naaep/AnymeX/releases',
+        'android_universal':
+            'https://github.com/JohnThe3rd-naaep/AnymeX/releases',
       },
     );
   }
@@ -259,7 +261,7 @@ class UpdateManager {
     try {
       if (isBeta) {
         const betaReleasesListUrl =
-            'https://api.github.com/repos/Shebyyy/AnymeX-Preview/releases';
+            'https://api.github.com/repos/JohnThe3rd-naaep/AnymeX/releases';
         final response = await http.get(
           Uri.parse(betaReleasesListUrl),
           headers: {'Accept': 'application/vnd.github.v3+json'},

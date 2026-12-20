@@ -1,3 +1,33 @@
+<div align="center">
+  <img src="assets/images/logo.png" alt="Veyra logo" width="140" style="border-radius: 32px;">
+
+  # Veyra
+
+  **Veyra** is a purple-and-black themed fork of [AnymeX](https://github.com/RyanYuuki/AnymeX) — a multiservice anime & manga tracker for **AniList**, **MyAnimeList** and **Simkl**.
+
+  Credits to **JohnThe3rd** and **[@naaepx on X](https://x.com/naaepx)**.
+
+  [![X: @naaepx](https://img.shields.io/badge/X-@naaepx-000000?logo=x&logoColor=white)](https://x.com/naaepx)
+  [![GitHub: JohnThe3rd-naaep](https://img.shields.io/badge/GitHub-JohnThe3rd--naaep-181717?logo=github&logoColor=white)](https://github.com/JohnThe3rd-naaep/AnymeX)
+
+  </div>
+
+## About this fork
+
+Veyra keeps everything that makes AnymeX great and adds its own look:
+
+- **New name & identity** — Veyra, with a flowing ribbon **V** logo (a nod to AnymeX's letterform) across every platform icon, splash and in-app logo.
+- **Purple / black highlights** — violet #7C5CFF accents on deep near-black #07060B surfaces in the default dark theme.
+- **Credits popup** — a one-time welcome dialog on first launch: *Credits to JohnThe3rd and @naaepx on X*, with a button to follow [@naaepx on X](https://x.com/naaepx).
+- **Fork-friendly updates** — in-app update checks point at this fork's GitHub releases instead of upstream.
+
+> [!NOTE]
+> Veyra is a community fork and is not affiliated with or endorsed by the AnymeX project. AnymeX is developed by [Ryan Yuuki](https://github.com/RyanYuuki) and licensed under the MIT License. All original credits remain with the upstream project and its contributors.
+
+---
+
+## Upstream: AnymeX
+
 <div align="right">
   <details>
     <summary>🌐</summary>

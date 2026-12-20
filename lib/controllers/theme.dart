@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:anymex/constants/branding.dart';
 import 'package:anymex/constants/contants.dart';
 import 'package:anymex/constants/themes.dart';
 import 'package:anymex/database/data_keys/keys.dart';
@@ -24,7 +25,7 @@ class ThemeController extends GetxController {
   List<String> availThemeModes = ["default", "material", "custom"];
 
   ThemeController()
-      : _seedColor = Colors.deepPurple,
+      : _seedColor = VeyraBranding.violet,
         isLightMode = ThemeKeys.isLightMode.get<bool>(false),
         isSystemMode = ThemeKeys.isSystemMode.get<bool>(false),
         isOled = ThemeKeys.isOled.get<bool>(false),
@@ -56,7 +57,7 @@ class ThemeController extends GetxController {
 
   void _determineSeedColor() {
     if (currentThemeMode == "default") {
-      _seedColor = Colors.deepPurple;
+      _seedColor = VeyraBranding.violet;
     } else if (currentThemeMode == "material") {
     } else {
       int colorIndex =
@@ -76,10 +77,9 @@ class ThemeController extends GetxController {
       brightness: Brightness.light,
       dynamicSchemeVariant: dynamicSchemeVariantList[selectedVariantIndex],
     );
-    final darkSeed = ColorScheme.fromSeed(
-      seedColor: _seedColor,
-      brightness: Brightness.dark,
-      dynamicSchemeVariant: dynamicSchemeVariantList[selectedVariantIndex],
+    final darkSeed = darkSchemeFromSeed(
+      _seedColor,
+      variant: dynamicSchemeVariantList[selectedVariantIndex],
     );
 
     final hasCustomFont = appFontFamily.isNotEmpty;
@@ -138,7 +138,7 @@ class ThemeController extends GetxController {
         dynamicSeed = await DynamicColorPlugin.getAccentColor();
       }
     } catch (_) {}
-    _seedColor = dynamicSeed ?? Colors.deepPurple;
+    _seedColor = dynamicSeed ?? VeyraBranding.violet;
     _updateThemeImmediately();
   }
 
@@ -181,7 +181,7 @@ class ThemeController extends GetxController {
   void setDefaultTheme() {
     currentThemeMode = "default";
     ThemeKeys.themeMode.set("default");
-    _seedColor = Colors.deepPurple;
+    _seedColor = VeyraBranding.violet;
     _updateThemeImmediately();
   }
 
@@ -256,7 +256,7 @@ class ThemeController extends GetxController {
     isOled = false;
     selectedVariantIndex = 0;
     currentThemeMode = "default";
-    _seedColor = Colors.deepPurple;
+    _seedColor = VeyraBranding.violet;
     _updateThemeImmediately();
   }
 

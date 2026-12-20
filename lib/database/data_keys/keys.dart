@@ -35,6 +35,7 @@ enum General {
   useAlternateTitle,
   unifiedLibrary,
   joinDialogShowCount,
+  veyraCreditsSeenVersion,
   wrongTitleIsCardView,
   hiddenCustomLists,
   showHomeContinueWatching,

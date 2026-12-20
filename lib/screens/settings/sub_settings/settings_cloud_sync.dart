@@ -50,7 +50,7 @@ const List<WebDavPreset> kWebDavPresets = [
     setupGuide: [
       'Create an account at koofr.eu',
       'Go to Settings ➔ Preferences ➔ Password',
-      'Generate an App Password (name it "AnymeX")',
+      'Generate an App Password (name it "Veyra")',
       'Enter your email and the generated password',
     ],
     icon: Icons.cloud_outlined,
@@ -149,7 +149,7 @@ class _SettingsCloudSyncState extends State<SettingsCloudSync> {
                       icon: Icons.bolt_rounded,
                       title: 'Sync on App Launch',
                       subtitle:
-                          'Automatically pulls updates when opening AnymeX',
+                          'Automatically pulls updates when opening Veyra',
                       value: controller.autoSyncOnLaunch.value,
                       onChanged: (v) {
                         controller.autoSyncOnLaunch.value = v;
@@ -984,7 +984,7 @@ class _CloudSyncConfigSheetState extends State<_CloudSyncConfigSheet> {
                 onPressed: () {
                   launchUrl(
                     Uri.parse(
-                        'https://github.com/settings/tokens/new?scopes=gist&description=AnymeX%20Sync'),
+                        'https://github.com/settings/tokens/new?scopes=gist&description=Veyra%20Sync'),
                     mode: LaunchMode.externalApplication,
                   );
                 },

@@ -274,7 +274,7 @@ class _TitleBarWidgetState extends State<_TitleBarWidget> {
           ),
           IgnorePointer(
             child: AnymeXText(
-              'AnymeX',
+              'Veyra',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,

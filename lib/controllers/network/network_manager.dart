@@ -224,7 +224,7 @@ class NetworkManager extends GetxController {
     final platform = Platform.operatingSystem;
     final os = Platform.operatingSystemVersion.split(' ').first;
     final arch = Platform.version.split(' ').first;
-    return 'AnymeX ($platform $os; $arch)';
+    return 'Veyra ($platform $os; $arch)';
   }
 
   @override
