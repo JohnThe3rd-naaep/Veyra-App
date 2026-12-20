@@ -11,7 +11,7 @@ on:
         description: "Release tag (used when publishing)"
         type: string
         required: false
-        default: "veyra-v3.2.2"
+        default: "v0.1"
 
 permissions:
   contents: write
