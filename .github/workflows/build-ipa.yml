@@ -63,7 +63,7 @@ jobs:
           rm -rf Payload dist
           mkdir -p Payload dist
           cp -R "$APP_PATH" Payload/Runner.app
-          zip -qry "dist/Veyra-iOS-unsigned.ipa" Payload
+          zip -qry "dist/Veyra-${{ inputs.tag }}.ipa" Payload
           rm -rf Payload
           ls -lh dist/
 
@@ -71,7 +71,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: veyra-ios-ipa
-          path: dist/Veyra-iOS-unsigned.ipa
+          path: dist/Veyra-${{ inputs.tag }}.ipa
           if-no-files-found: error
 
   publish-release:
@@ -92,7 +92,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: "Veyra ${{ inputs.tag }}"
           body: |
-            Veyra for iOS (unsigned IPA), built from commit `${{ github.sha }}`.
+            Veyra for iOS (unsigned IPA: `Veyra-${{ inputs.tag }}.ipa`), built from commit `${{ github.sha }}`.
 
             - App name: **Veyra** (purple / black theme, new V ribbon logo)
             - Bundle ID: `com.johnthe3rd.veyra`
@@ -100,5 +100,5 @@ jobs:
             - Based on AnymeX by Ryan Yuuki (MIT License)
 
             **Install:** This IPA is unsigned — sign it with your own certificate using AltStore, SideStore, Sideloadly, Feather, or ESign.
-          files: dist/Veyra-iOS-unsigned.ipa
+          files: dist/Veyra-${{ inputs.tag }}.ipa
           overwrite_files: true
