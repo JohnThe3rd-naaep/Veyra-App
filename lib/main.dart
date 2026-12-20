@@ -619,21 +619,14 @@ class _FilterScreenState extends State<FilterScreen> {
     });
   }
 
-  /// Shows the Veyra credits popup (credits to JohnThe3rd and @naaepx on X)
-  /// once per credits version, after onboarding / startup dialogs close.
+  /// Shows the Veyra credits popup (credits to JohnThe3rd, @naaepx on X and
+  /// Kyuuuz for the design) on every launch, after onboarding / startup
+  /// dialogs close.
   Future<void> _scheduleVeyraCredits() async {
-    if (General.veyraCreditsSeenVersion.get<String>('') ==
-        VeyraBranding.creditsVersion) {
-      return;
-    }
     for (var attempt = 0; attempt < 60; attempt++) {
       await Future.delayed(const Duration(milliseconds: 500));
       if (!mounted) return;
       if (General.isFirstTime.get<bool>(true)) continue;
-      if (General.veyraCreditsSeenVersion.get<String>('') ==
-          VeyraBranding.creditsVersion) {
-        return;
-      }
       final navigator = Navigator.of(context, rootNavigator: true);
       if (navigator.canPop()) continue;
       await showVeyraCreditsDialog(context);

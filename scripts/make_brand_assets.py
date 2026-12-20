@@ -1,217 +1,24 @@
 """Veyra brand asset generator.
 
-Builds the Veyra "V" ribbon logo (inspired by the AnymeX logo's flowing italic
-letterform) and renders every icon / splash asset the app needs.
+Regenerates every app icon, splash/logo asset and the inline V path used by
+the in-app animated logo from the Veyra SwiftUI app icon
+(`assets/brand/veyra_app_icon.png`): the luminous V monogram on a deep
+near-black, violet-glow canvas.
 
-Requires: Pillow (`pip install pillow`) and Microsoft Edge (used headless to
-rasterise the SVG artwork).
+Requires: Pillow (`py -m pip install pillow`).
 
 Usage:  py scripts/make_brand_assets.py [repo_root]
 """
 import math
 import pathlib
-import shutil
-import subprocess
 import sys
-import tempfile
-from PIL import Image, ImageFilter, ImageChops
+from collections import deque
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-EDGE_CANDIDATES = [
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    shutil.which("msedge") or "",
-    shutil.which("chromium") or "",
-    shutil.which("chromium-browser") or "",
-]
-EDGE = next((p for p in EDGE_CANDIDATES if p and pathlib.Path(p).exists()), None)
-if EDGE is None:
-    raise SystemExit("Microsoft Edge / Chromium not found; needed to rasterise SVG.")
-
-# ---------------------------------------------------------------------------
-# Brand colours (kept in sync with lib/constants/branding.dart)
-# ---------------------------------------------------------------------------
-VIOLET = "#7C5CFF"
-BLACK = "#07060B"
-TMP = pathlib.Path(tempfile.mkdtemp(prefix="veyra_brand_"))
-
-# ---------------------------------------------------------------------------
-# V letterform: a single tapered italic ribbon (rounded top-left, angled cut
-# top-right, rounded bottom vertex) drawn in a 1024x1024 design space.
-# ---------------------------------------------------------------------------
-DESIGN = [
-    ((326, 336), (380, 470), (444, 600), (500, 692)),
-    ((500, 692), (556, 600), (620, 510), (792, 318)),
-]
-
-
-def _bez(p0, p1, p2, p3, t):
-    mt = 1 - t
-    return (
-        mt**3 * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t**3 * p3[0],
-        mt**3 * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t**3 * p3[1],
-    )
-
-
-def _deriv(p0, p1, p2, p3, t):
-    mt = 1 - t
-    return (
-        3 * mt * mt * (p1[0] - p0[0]) + 6 * mt * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]),
-        3 * mt * mt * (p1[1] - p0[1]) + 6 * mt * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]),
-    )
-
-
-def _half_width(t):
-    return 42 + 16 * abs(math.cos(math.pi * t)) ** 1.25
-
-
-def v_polygon(n=48):
-    pts = []
-    total = len(DESIGN)
-    for si, (p0, p1, p2, p3) in enumerate(DESIGN):
-        for i in range(n + 1):
-            if si > 0 and i == 0:
-                continue
-            t = i / n
-            gt = (si + t) / total
-            x, y = _bez(p0, p1, p2, p3, t)
-            dx, dy = _deriv(p0, p1, p2, p3, t)
-            L = math.hypot(dx, dy) or 1
-            pts.append((x, y, _half_width(gt), dx / L, dy / L))
-    left, right = [], []
-    for x, y, hw, tx, ty in pts:
-        nx, ny = -ty, tx
-        left.append((x + nx * hw, y + ny * hw))
-        right.append((x - nx * hw, y - ny * hw))
-    start_cap = []
-    x, y, hw, tx, ty = pts[0]
-    nx, ny = -ty, tx
-    for k in range(1, 14):
-        a = math.pi * k / 14
-        start_cap.append((x + hw * (-nx * math.cos(a) - tx * math.sin(a)),
-                          y + hw * (-ny * math.cos(a) - ty * math.sin(a))))
-    poly = left + right[::-1] + start_cap
-    xs = [p[0] for p in poly]
-    ys = [p[1] for p in poly]
-    return poly, (min(xs), min(ys), max(xs), max(ys))
-
-
-_POLY, _BBOX = v_polygon()
-
-
-def _fmt(pts, scale=1.0, dx=0.0, dy=0.0):
-    return " L ".join(f"{x * scale + dx:.1f} {y * scale + dy:.1f}" for x, y in pts)
-
-
-# Centre the mark inside the 1024 design canvas.
-_CX = (_BBOX[0] + _BBOX[2]) / 2
-_CY = (_BBOX[1] + _BBOX[3]) / 2
-_OFF_X = 512 - _CX
-_OFF_Y = 512 - _CY - 4
-V_PATH_1024 = "M " + _fmt(_POLY, 1.0, _OFF_X, _OFF_Y) + " Z"
-
-# Compact path for the in-app animated SVG (viewBox 0 0 512 512).
-_SMALL_POLY, _ = v_polygon(18)
-_OFF5_X = 256 - _CX * 0.5
-_OFF5_Y = 256 - _CY * 0.5 - 2
-V_PATH_512 = "M " + _fmt(_SMALL_POLY, 0.5, _OFF5_X, _OFF5_Y) + " Z"
-
-
-def _defs(mark_only=False, mono=False):
-    return f"""
-  <defs>
-    <radialGradient id="bg1" cx="50%" cy="54%" r="64%">
-      <stop offset="0" stop-color="#2C1B70"/>
-      <stop offset="0.5" stop-color="#140C34"/>
-      <stop offset="1" stop-color="#05040A"/>
-    </radialGradient>
-    <radialGradient id="bg2" cx="86%" cy="10%" r="52%">
-      <stop offset="0" stop-color="{VIOLET}" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bg3" cx="10%" cy="96%" r="46%">
-      <stop offset="0" stop-color="#5B34E8" stop-opacity="0.30"/>
-      <stop offset="1" stop-color="#5B34E8" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="300" y1="285" x2="620" y2="725">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.38" stop-color="#F3EEFF"/>
-      <stop offset="0.68" stop-color="#C3AEFF"/>
-      <stop offset="1" stop-color="#6B45F5"/>
-    </linearGradient>
-    <linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="0" y2="725">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#E9E1FF"/>
-    </linearGradient>
-    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="26" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.49  0 0 0 0 0.36  0 0 0 0 1  0 0 0 0.85 0"/>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <filter id="wglow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="20" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 1  0 0 0 0.9 0"/>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="vclip"><path d="{V_PATH_1024}"/></clipPath>
-  </defs>"""
-
-
-def _sheen():
-    # Soft silk highlight running along the left arm and a softer one on the right.
-    return f"""
-  <g clip-path="url(#vclip)">
-    <path d="M 352 380 C 396 468 446 570 494 660" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="16" stroke-linecap="round" filter="url(#soft)"/>
-    <path d="M 560 630 C 612 560 668 470 742 382" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round" filter="url(#soft)"/>
-    <path d="M 470 640 C 500 690 512 704 540 690 C 590 660 640 600 700 520" fill="none" stroke="#3B1DB8" stroke-opacity="0.30" stroke-width="22" filter="url(#soft)"/>
-  </g>"""
-
-
-def icon_svg(bg=True, mark=True, mono=False, mark_only_white=False):
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">']
-    parts.append(_defs())
-    if bg:
-        parts.append(f'<rect width="1024" height="1024" fill="url(#bg1)"/>')
-        parts.append(f'<rect width="1024" height="1024" fill="url(#bg2)"/>')
-        parts.append(f'<rect width="1024" height="1024" fill="url(#bg3)"/>')
-    if mark:
-        if mark_only_white:
-            parts.append(f'<path d="{V_PATH_1024}" fill="#FFFFFF"/>')
-        elif mono:
-            parts.append(f'<path d="{V_PATH_1024}" fill="#FFFFFF"/>')
-        else:
-            parts.append(f'<g filter="url(#glow)"><path d="{V_PATH_1024}" fill="url(#g)"/></g>')
-            parts.append(_sheen())
-    parts.append("</svg>")
-    return "".join(parts)
-
-
-def white_glow_svg():
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
-        + _defs()
-        + f'<g filter="url(#wglow)"><path d="{V_PATH_1024}" fill="#FFFFFF"/></g>'
-        + "</svg>"
-    )
-
-
-def render_svg(name, svg, transparent=False, size=1024):
-    svg_path = TMP / f"{name}.svg"
-    png_path = TMP / f"{name}.png"
-    svg_path.write_text(svg, encoding="utf-8")
-    args = [
-        EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-        f"--user-data-dir={TMP / 'edge-profile'}",
-        f"--window-size={size},{size}", f"--screenshot={png_path}",
-    ]
-    if transparent:
-        args.append("--default-background-color=00000000")
-    args.append(svg_path.as_uri())
-    subprocess.run(args, capture_output=True, check=True)
-    return Image.open(png_path).convert("RGBA" if transparent else "RGB")
+SRC = ROOT / "assets/brand/veyra_app_icon.png"
+DART_LOGO = ROOT / "lib/widgets/anymex_widgets/anymex_animated_logo.dart"
 
 
 def save_png(img, rel, force_rgb=False):
@@ -223,15 +30,12 @@ def save_png(img, rel, force_rgb=False):
     print("wrote", rel, img.size, img.mode)
 
 
-def circle_crop(img, radius_frac=0.5):
+def circle_crop(img):
     img = img.convert("RGBA")
     w, h = img.size
     mask = Image.new("L", (w * 4, h * 4), 0)
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(mask)
-    d.ellipse((0, 0, w * 4 - 1, h * 4 - 1), fill=255)
-    mask = mask.resize((w, h), Image.LANCZOS)
-    img.putalpha(mask)
+    ImageDraw.Draw(mask).ellipse((0, 0, w * 4 - 1, h * 4 - 1), fill=255)
+    img.putalpha(mask.resize((w, h), Image.LANCZOS))
     return img
 
 
@@ -239,116 +43,166 @@ def rounded_crop(img, radius_frac):
     img = img.convert("RGBA")
     w, h = img.size
     mask = Image.new("L", (w * 4, h * 4), 0)
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(mask)
-    d.rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), radius=int(w * 4 * radius_frac), fill=255)
-    mask = mask.resize((w, h), Image.LANCZOS)
-    img.putalpha(mask)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        (0, 0, w * 4 - 1, h * 4 - 1), radius=int(w * 4 * radius_frac), fill=255
+    )
+    img.putalpha(mask.resize((w, h), Image.LANCZOS))
     return img
 
 
-def main():
-    icon = render_svg("icon", icon_svg())
-    bg = render_svg("bg", icon_svg(mark=False))
-    mark_glow = render_svg("mark_glow", icon_svg(bg=False), transparent=True)
-    mark_white = render_svg("mark_white", icon_svg(bg=False, mark_only_white=True), transparent=True)
-    mark_white_glow = render_svg("mark_white_glow", white_glow_svg(), transparent=True)
+def alpha_from_luma(icon, low=55, high=135):
+    """Soft alpha ramp: drops the dark canvas, keeps the glowing V + sparkle."""
+    gray = icon.convert("L")
 
-    # ---- Root / in-app raster logos -------------------------------------
-    save_png(icon, "logo.png", force_rgb=True)
-    save_png(icon.resize((512, 512), Image.LANCZOS), "assets/images/logo.png")
-    save_png(icon, "assets/images/logo_beta.png")
-    save_png(mark_glow, "assets/images/logo_transparent.webp")
-    save_png(mark_glow, "assets/images/logo_transparent_beta.png")
+    def f(v):
+        if v <= low:
+            return 0
+        if v >= high:
+            return 255
+        t = (v - low) / (high - low)
+        return int(255 * (t * t * (3 - 2 * t)))
 
-    # ---- Android ---------------------------------------------------------
-    launcher_sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
-    for dpi, s in launcher_sizes.items():
-        base = ROOT / "android/app/src/main/res" / f"mipmap-{dpi}"
-        save_png(circle_crop(icon.resize((s, s), Image.LANCZOS)), str((base / "ic_launcher.png").relative_to(ROOT)))
-        save_png(rounded_crop(icon.resize((s, s), Image.LANCZOS), 0.24), str((base / "ic_rounded_launcher.png").relative_to(ROOT)))
-        save_png(rounded_crop(icon.resize((s, s), Image.LANCZOS), 0.28), str((base / "tv_banner.png").relative_to(ROOT)))
+    return gray.point(f)
 
-        canvas = int(round(s * 2.25))  # 108dp canvas at xxxhdpi = 432
-        fg = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
-        scale = canvas * 0.72
-        m = mark_glow.resize((int(scale), int(scale)), Image.LANCZOS)
-        fg.alpha_composite(m, ((canvas - m.width) // 2, (canvas - m.height) // 2))
-        save_png(fg, str((base / "ic_launcher_foreground.png").relative_to(ROOT)))
 
-        mono = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
-        mw = mark_white.resize((int(scale), int(scale)), Image.LANCZOS)
-        mono.alpha_composite(mw, ((canvas - mw.width) // 2, (canvas - mw.height) // 2))
-        save_png(mono, str((base / "ic_launcher_monochrome.png").relative_to(ROOT)))
-        save_png(bg.resize((canvas, canvas), Image.LANCZOS), str((base / "ic_launcher_background.png").relative_to(ROOT)))
+def largest_component_mask(icon, size=512, threshold=150):
+    """Binary mask of the brightest connected shape (the V + sparkle)."""
+    small = icon.resize((size, size), Image.LANCZOS).convert("L")
+    pix = small.load()
+    on = bytearray(size * size)
+    for y in range(size):
+        row = y * size
+        for x in range(size):
+            if pix[x, y] > threshold:
+                on[row + x] = 1
 
-    # Android notification status-bar icon (white silhouette, transparent bg)
-    for dpi, s in {"mdpi": 24, "hdpi": 36, "xhdpi": 48, "xxhdpi": 72, "xxxhdpi": 96}.items():
-        n = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-        w = int(s * 0.8)
-        mw = mark_white.resize((w, w), Image.LANCZOS)
-        n.alpha_composite(mw, ((s - m.size[0]) // 2, (s - m.size[1]) // 2))
-        save_png(n, f"android/app/src/main/res/drawable-{dpi}/ic_stat_anymex.png")
-
-    # ---- iOS -------------------------------------------------------------
-    ios_dir = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
-    for f in sorted(ios_dir.glob("*.png")):
-        try:
-            with Image.open(f) as cur:
-                w, h = cur.size
-        except Exception:
+    seen = bytearray(size * size)
+    best = []
+    for start in range(size * size):
+        if not on[start] or seen[start]:
             continue
-        save_png(icon.resize((w, h), Image.LANCZOS), str(f.relative_to(ROOT)), force_rgb=True)
+        comp = []
+        q = deque([start])
+        seen[start] = 1
+        while q:
+            i = q.popleft()
+            comp.append(i)
+            x = i % size
+            y = i // size
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < size and 0 <= ny < size:
+                    j = ny * size + nx
+                    if on[j] and not seen[j]:
+                        seen[j] = 1
+                        q.append(j)
+        if len(comp) > len(best):
+            best = comp
+    return size, set((i % size, i // size) for i in best)
 
-    # ---- macOS -----------------------------------------------------------
-    mac_dir = ROOT / "macos/Runner/Assets.xcassets/AppIcon.appiconset"
-    for f in sorted(mac_dir.glob("*.png")):
-        try:
-            with Image.open(f) as cur:
-                w, h = cur.size
-        except Exception:
-            continue
-        save_png(icon.resize((w, h), Image.LANCZOS), str(f.relative_to(ROOT)), force_rgb=True)
 
-    # ---- Windows ---------------------------------------------------------
-    ico_targets = ["windows/runner/resources/app_icon.ico", "anymex.ico"]
-    for rel in ico_targets:
-        out = ROOT / rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)] if "resources" in rel else [(32, 32)]
-        icon.save(out, format="ICO", sizes=sizes)
-        print("wrote", rel, "ICO", sizes)
+def mask_to_image(size, pixels, rgb=(255, 255, 255)):
+    m = Image.new("L", (size, size), 0)
+    px = m.load()
+    for (x, y) in pixels:
+        px[x, y] = 255
+    img = Image.new("RGBA", (size, size), (*rgb, 0))
+    img.putalpha(m)
+    return img
 
-    # ---- Web ---------------------------------------------------------------
-    save_png(icon.resize((16, 16), Image.LANCZOS), "web/favicon.png")
-    save_png(icon.resize((192, 192), Image.LANCZOS), "web/icons/Icon-192.png", force_rgb=True)
-    save_png(icon.resize((512, 512), Image.LANCZOS), "web/icons/Icon-512.png", force_rgb=True)
-    save_png(icon.resize((192, 192), Image.LANCZOS), "web/icons/Icon-maskable-192.png")
-    save_png(icon.resize((512, 512), Image.LANCZOS), "web/icons/Icon-maskable-512.png")
 
-    # ---- Fastlane store icon ------------------------------------------------
-    fl = ROOT / "fastlane/metadata/android/en-US/images/icon.png"
-    if fl.exists():
-        with Image.open(fl) as cur:
-            w, h = cur.size
-        save_png(icon.resize((w, h), Image.LANCZOS), str(fl.relative_to(ROOT)), force_rgb=True)
+def trace_outline(pixels):
+    """Walks the pixel-edge boundary of the filled shape and returns the biggest loop."""
+    edges = {}
+    for (x, y) in pixels:
+        if (x, y - 1) not in pixels:
+            edges.setdefault((x, y), []).append((x + 1, y))
+        if (x + 1, y) not in pixels:
+            edges.setdefault((x + 1, y), []).append((x + 1, y + 1))
+        if (x, y + 1) not in pixels:
+            edges.setdefault((x + 1, y + 1), []).append((x, y + 1))
+        if (x - 1, y) not in pixels:
+            edges.setdefault((x, y + 1), []).append((x, y))
 
-    # ---- Animated smoke-trace logo (225x225 animated webp + gif) ----------
-    make_smoke(mark_white_glow)
+    used = set()
+    loops = []
+    for start in list(edges.keys()):
+        for nxt in list(edges[start]):
+            if (start, nxt) in used:
+                continue
+            loop = [start]
+            cur, n = start, nxt
+            used.add((cur, n))
+            while n != start:
+                loop.append(n)
+                cur = n
+                pick = None
+                for o in edges.get(cur, []):
+                    if (cur, o) not in used:
+                        pick = o
+                        break
+                if pick is None:
+                    break
+                used.add((cur, pick))
+                n = pick
+            loops.append(loop)
+    loops.sort(key=len, reverse=True)
+    return loops[0] if loops else []
 
-    # ---- Emit compact path for the in-app animated logo ---------------------
-    (ROOT / "scripts" / "veyra_logo_path.txt").parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / "scripts" / "veyra_logo_path.txt").write_text(V_PATH_512, encoding="utf-8")
-    print("wrote scripts/veyra_logo_path.txt")
-    shutil.rmtree(TMP, ignore_errors=True)
+
+def rdp(points, eps):
+    if len(points) < 3:
+        return points
+
+    def perp(pt, a, b):
+        if a == b:
+            return math.hypot(pt[0] - a[0], pt[1] - a[1])
+        return abs(
+            (b[0] - a[0]) * (a[1] - pt[1]) - (a[0] - pt[0]) * (b[1] - a[1])
+        ) / math.hypot(b[0] - a[0], b[1] - a[1])
+
+    dmax, idx = 0, 0
+    for i in range(1, len(points) - 1):
+        d = perp(points[i], points[0], points[-1])
+        if d > dmax:
+            dmax, idx = d, i
+    if dmax > eps:
+        left = rdp(points[: idx + 1], eps)
+        right = rdp(points[idx:], eps)
+        return left[:-1] + right
+    return [points[0], points[-1]]
+
+
+def simplify_closed(loop, eps=1.4):
+    if len(loop) < 6:
+        return loop
+    far = max(range(len(loop)), key=lambda i: (loop[i][0] - loop[0][0]) ** 2 + (loop[i][1] - loop[0][1]) ** 2)
+    a = rdp(loop[: far + 1], eps)
+    b = rdp(loop[far:] + [loop[0]], eps)
+    return a[:-1] + b[:-1]
+
+
+def path_from_loop(loop, view=512):
+    parts = []
+    for i, (x, y) in enumerate(loop):
+        sx = x * view / 512.0
+        sy = y * view / 512.0
+        parts.append(("M" if i == 0 else "L") + f" {sx:.1f} {sy:.1f}")
+    return " ".join(parts) + " Z"
+
+
+def centred(img, canvas, frac):
+    out = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    m = img.resize((max(int(canvas * frac), 1), max(int(canvas * frac), 1)), Image.LANCZOS)
+    out.alpha_composite(m, ((canvas - m.width) // 2, (canvas - m.height) // 2))
+    return out
 
 
 def make_smoke(mark_white_glow):
     size = 225
     frames = 56
     src = mark_white_glow.resize((size, size), Image.LANCZOS)
-    r, g, b, a = src.split()
-    # tint the white mark with a soft lavender gradient via a violet copy behind
+    _, _, _, a = src.split()
     violet = Image.new("RGBA", (size, size), (150, 120, 255, 0))
     violet.putalpha(a.filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.75)))
     sharp = Image.new("RGBA", (size, size), (245, 240, 255, 0))
@@ -361,11 +215,10 @@ def make_smoke(mark_white_glow):
     for i in range(frames):
         if i < sweep:
             t = i / (sweep - 1)
-            # reveal from the bottom of the V upward with a soft smoky leading band
             mask = Image.new("L", (size, size), 0)
             px = mask.load()
             band = 0.24
-            front = 1.06 - t * 1.30  # normalised y of the reveal front (bottoms-up)
+            front = 1.06 - t * 1.30
             for y in range(size):
                 yn = y / (size - 1)
                 v = (yn - (front - band)) / band
@@ -373,9 +226,7 @@ def make_smoke(mark_white_glow):
                 val = int(255 * (v * v * (3 - 2 * v)))
                 for x in range(size):
                     px[x, y] = val
-            # faint drifting smoke wisps above the front
             smoke = Image.new("L", (size, size), 0)
-            from PIL import ImageDraw
             d = ImageDraw.Draw(smoke)
             for k in range(5):
                 phase = (t * 2.2 + k * 0.23) % 1.0
@@ -404,14 +255,12 @@ def make_smoke(mark_white_glow):
     )
     print("wrote assets/images/logo_smoke.webp", out_webp.stat().st_size)
 
-    # GIF (palette, transparent)
     gif_frames = []
     for fr in out_frames:
         alpha = fr.getchannel("A")
         rgb = Image.new("RGB", (size, size), (7, 6, 16))
         rgb.paste(fr.convert("RGB"), mask=alpha)
         pal = rgb.convert("P", palette=Image.ADAPTIVE, colors=255)
-        # index 255 = transparent
         pdata = pal.load()
         for y in range(size):
             for x in range(size):
@@ -426,12 +275,115 @@ def make_smoke(mark_white_glow):
     )
     print("wrote assets/images/logo_smoke.gif", out_gif.stat().st_size)
 
-    # Preview strip for inspection (not written into the repo)
-    preview = Image.new("RGB", (size * 3, size), (7, 6, 16))
-    for idx, n in enumerate([sweep // 4, sweep // 2, frames - 1]):
-        f = out_frames[n]
-        preview.paste(f, (idx * size, 0), f)
-    preview.save(TMP.parent / "smoke_preview.png")
+
+def main():
+    icon = Image.open(SRC).convert("RGB")
+    if icon.size != (1024, 1024):
+        icon = icon.resize((1024, 1024), Image.LANCZOS)
+
+    # Transparent luminous V mark (for logo_transparent + adaptive foreground).
+    mark = icon.convert("RGBA")
+    mark.putalpha(alpha_from_luma(icon))
+
+    # V silhouette (largest bright component) for monochrome icons + tracing.
+    mask_size, v_pixels = largest_component_mask(icon, 512, threshold=150)
+    silhouette_512 = mask_to_image(mask_size, v_pixels, (255, 255, 255))
+    silhouette = silhouette_512.resize((1024, 1024), Image.LANCZOS)
+
+    # ---- Root / in-app raster logos -------------------------------------
+    save_png(icon, "logo.png", force_rgb=True)
+    save_png(icon.resize((512, 512), Image.LANCZOS), "assets/images/logo.png")
+    save_png(icon, "assets/images/logo_beta.png")
+    mark.save(ROOT / "assets/images/logo_transparent.webp", format="WEBP", quality=92, method=6)
+    print("wrote assets/images/logo_transparent.webp")
+    save_png(mark, "assets/images/logo_transparent_beta.png")
+
+    # ---- Android ---------------------------------------------------------
+    launcher_sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+    for dpi, s in launcher_sizes.items():
+        base = ROOT / "android/app/src/main/res" / f"mipmap-{dpi}"
+        resized = icon.resize((s, s), Image.LANCZOS)
+        save_png(circle_crop(resized), str((base / "ic_launcher.png").relative_to(ROOT)))
+        save_png(rounded_crop(resized, 0.24), str((base / "ic_rounded_launcher.png").relative_to(ROOT)))
+        save_png(rounded_crop(resized, 0.28), str((base / "tv_banner.png").relative_to(ROOT)))
+
+        canvas = int(round(s * 2.25))
+        # Adaptive icon: the full Veyra icon sits in the safe zone of a #07060B
+        # layer; the foreground stays transparent so launchers only mask the art.
+        fg = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+        save_png(fg, str((base / "ic_launcher_foreground.png").relative_to(ROOT)))
+        save_png(fg, str((base / "tv_banner_adaptive_fore.png").relative_to(ROOT)))
+
+        mono = centred(silhouette, canvas, 0.72)
+        save_png(mono, str((base / "ic_launcher_monochrome.png").relative_to(ROOT)))
+
+        bg = Image.new("RGB", (canvas, canvas), (7, 6, 11))
+        art_w = int(round(canvas * 0.72))
+        art = icon.resize((art_w, art_w), Image.LANCZOS)
+        bg.paste(art, ((canvas - art.width) // 2, (canvas - art.height) // 2))
+        save_png(bg, str((base / "ic_launcher_background.png").relative_to(ROOT)), force_rgb=True)
+        save_png(bg, str((base / "tv_banner_adaptive_back.png").relative_to(ROOT)), force_rgb=True)
+
+    # Android notification status-bar icon (white silhouette, transparent bg)
+    for dpi, s in {"mdpi": 24, "hdpi": 36, "xhdpi": 48, "xxhdpi": 72, "xxxhdpi": 96}.items():
+        n = centred(silhouette, s, 0.80)
+        save_png(n, f"android/app/src/main/res/drawable-{dpi}/ic_stat_anymex.png")
+
+    # ---- iOS -------------------------------------------------------------
+    ios_dir = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
+    for f in sorted(ios_dir.glob("*.png")):
+        with Image.open(f) as cur:
+            w, h = cur.size
+        save_png(icon.resize((w, h), Image.LANCZOS), str(f.relative_to(ROOT)), force_rgb=True)
+
+    # ---- macOS -----------------------------------------------------------
+    mac_dir = ROOT / "macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    for f in sorted(mac_dir.glob("*.png")):
+        with Image.open(f) as cur:
+            w, h = cur.size
+        save_png(icon.resize((w, h), Image.LANCZOS), str(f.relative_to(ROOT)), force_rgb=True)
+
+    # ---- Windows ---------------------------------------------------------
+    for rel in ("windows/runner/resources/app_icon.ico", "anymex.ico"):
+        out = ROOT / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)] if "resources" in rel else [(32, 32)]
+        icon.save(out, format="ICO", sizes=sizes)
+        print("wrote", rel, "ICO", sizes)
+
+    # ---- Web ---------------------------------------------------------------
+    save_png(icon.resize((16, 16), Image.LANCZOS), "web/favicon.png")
+    save_png(icon.resize((192, 192), Image.LANCZOS), "web/icons/Icon-192.png", force_rgb=True)
+    save_png(icon.resize((512, 512), Image.LANCZOS), "web/icons/Icon-512.png", force_rgb=True)
+    save_png(icon.resize((192, 192), Image.LANCZOS), "web/icons/Icon-maskable-192.png")
+    save_png(icon.resize((512, 512), Image.LANCZOS), "web/icons/Icon-maskable-512.png")
+
+    # ---- Fastlane store icon ------------------------------------------------
+    fl = ROOT / "fastlane/metadata/android/en-US/images/icon.png"
+    if fl.exists():
+        with Image.open(fl) as cur:
+            w, h = cur.size
+        save_png(icon.resize((w, h), Image.LANCZOS), str(fl.relative_to(ROOT)), force_rgb=True)
+
+    # ---- Animated smoke-trace logo (225x225 animated webp + gif) ----------
+    make_smoke(silhouette)
+
+    # ---- Traced V path for the in-app animated logo ------------------------
+    loop = trace_outline(v_pixels)
+    simplified = simplify_closed(loop, eps=1.4)
+    path = path_from_loop(simplified, 512)
+    (ROOT / "scripts" / "veyra_logo_path.txt").write_text(path, encoding="utf-8")
+    print("traced V path:", len(loop), "->", len(simplified), "points")
+
+    dart = DART_LOGO.read_text(encoding="utf-8")
+    def _swap(m):
+        return 'd="' + path + '"'
+    dart_new, count = __import__("re").subn(r'd="M [^"]+ Z"', _swap, dart)
+    if count:
+        DART_LOGO.write_text(dart_new, encoding="utf-8")
+        print("updated inline V path in", DART_LOGO.relative_to(ROOT), f"({count} match)")
+    else:
+        print("WARNING: inline V path not found in dart widget")
 
 
 if __name__ == "__main__":

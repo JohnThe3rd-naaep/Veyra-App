@@ -1,5 +1,5 @@
 name: anymex
-description: "Veyra - a purple/black themed fork of AnymeX (multiservice anime & manga tracker)"
+description: "Veyra - deep-purple, black-glow anime & manga tracker (AniList, MyAnimeList, Simkl)"
 publish_to: "https://github.com/JohnThe3rd-naaep/Veyra-App"
 version: 0.1.0+1
 

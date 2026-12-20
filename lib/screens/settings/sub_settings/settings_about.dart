@@ -1,17 +1,12 @@
 import 'package:anymex/constants/branding.dart';
 import 'package:anymex/l10n/l10n_extension.dart';
 import 'package:anymex/controllers/settings/settings.dart';
-import 'package:anymex/screens/other_features.dart';
-import 'package:anymex/screens/settings/sub_settings/contributors/contributors.dart';
-import 'package:anymex/screens/settings/sub_settings/settings_donation.dart';
-import 'package:anymex/screens/settings/sub_settings/widgets/about_deps.dart';
 import 'package:anymex/utils/function.dart';
 import 'package:anymex/utils/theme_extensions.dart';
 import 'package:anymex/widgets/common/anymex_scaffold.dart';
 import 'package:anymex/widgets/common/policy_sheet.dart';
 import 'package:anymex/widgets/anymex_widgets/anymex_animated_logo.dart';
 import 'package:anymex/widgets/non_widgets/snackbar.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -19,7 +14,6 @@ import 'package:iconsax/iconsax.dart';
 import 'package:package_info_plus/package_info_plus.dart' show PackageInfo;
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:anymex/widgets/anymex_widgets/anymex_text.dart';
 
 Future<void> launchUrlHelper(String link) async {
   final url = Uri.parse(link);
@@ -29,38 +23,6 @@ Future<void> launchUrlHelper(String link) async {
     throw 'Could not launch $link';
   }
 }
-
-class _ForkInfo {
-  final String name;
-  final String description;
-  final String repoUrl;
-  final String devName;
-  final String devAvatarUrl;
-  final String devProfileUrl;
-  final String? discordUrl;
-
-  const _ForkInfo({
-    required this.name,
-    required this.description,
-    required this.repoUrl,
-    required this.devName,
-    required this.devAvatarUrl,
-    required this.devProfileUrl,
-    this.discordUrl,
-  });
-}
-
-List<_ForkInfo> _forks = [
-  _ForkInfo(
-    name: 'NyanTV',
-    description: Get.context!.l10n.anymexForkOptimisedForTv,
-    repoUrl: 'https://github.com/NyanTV/NyanTV',
-    devName: 'hoemotion',
-    devAvatarUrl: 'https://avatars.githubusercontent.com/u/86238378?v=4',
-    devProfileUrl: 'https://github.com/hoemotion',
-    discordUrl: 'https://discord.gg/WWCdh2NpUv',
-  ),
-];
 
 class AboutPage extends StatefulWidget {
   const AboutPage({super.key});
@@ -120,26 +82,6 @@ class _AboutPageState extends State<AboutPage> {
                                         subtitle: VeyraBranding.tagline,
                                       );
                                     },
-                                  ),
-                                  InfoCard(
-                                    onTap: () async {
-                                      await launchUrlHelper(
-                                          'https://github.com/RyanYuuki');
-                                    },
-                                    leading: const CircleAvatar(
-                                      backgroundImage: NetworkImage(
-                                          'https://avatars.githubusercontent.com/u/108048963?s=400&u=7f67531c27c5ebbbcde943f9576a0bfdb98909c8&v=4'),
-                                    ),
-                                    title: context.l10n.developer,
-                                    subtitle: context.l10n.ryanyuuki,
-                                    trailing: IconButton(
-                                      onPressed: () async {
-                                        await launchUrlHelper(
-                                            'https://github.com/RyanYuuki');
-                                      },
-                                      icon: const Icon(Iconsax.code5),
-                                      color: theme.colorScheme.primary,
-                                    ),
                                   ),
                                   InfoCard(
                                     onTap: () async {
@@ -237,14 +179,6 @@ class _AboutPageState extends State<AboutPage> {
                             leading: const Icon(HugeIcons.strokeRoundedDiscord),
                             title: context.l10n.discord,
                           ),
-                          CustomListTile(
-                            onTap: () async {
-                              await launchUrlHelper(
-                                  'https://www.reddit.com/r/AnymeX_/');
-                            },
-                            leading: const Icon(HugeIcons.strokeRoundedReddit),
-                            title: context.l10n.reddit,
-                          ),
                         ],
                       ),
                     ),
@@ -269,24 +203,6 @@ class _AboutPageState extends State<AboutPage> {
                             subtitle: context.l10n.viewSourceCodeOnGithub,
                           ),
                           CustomListTile(
-                            onTap: () {
-                              navigate(() => const ContributorsPage());
-                            },
-                            leading: const Icon(Icons.group_rounded),
-                            title: context.l10n.contributors,
-                            subtitle: context.l10n.seePeopleWhoContributedToAnymex,
-                          ),
-                          CustomListTile(
-                            onTap: () {
-                              navigate(() => const SettingsDonation());
-                            },
-                            leading: const Icon(Icons.favorite_rounded,
-                                color: Colors.pinkAccent),
-                            title: context.l10n.supportAnymex,
-                            subtitle:
-                                context.l10n.donateViaUpiOrPaypalTo,
-                          ),
-                          CustomListTile(
                             onTap: () async {
                               await launchUrlHelper(
                                   '${VeyraBranding.githubUrl}/issues');
@@ -295,14 +211,6 @@ class _AboutPageState extends State<AboutPage> {
                             title: context.l10n.featuresIssues,
                             subtitle:
                                 context.l10n.ifYouHaveAnIssueOr,
-                          ),
-                          CustomListTile(
-                            onTap: () {
-                              navigate(() => const _ForksPage());
-                            },
-                            leading: const Icon(Icons.call_split_rounded),
-                            title: context.l10n.forks,
-                            subtitle: context.l10n.communityForksOfAnymex,
                           ),
                         ],
                       ),
@@ -373,91 +281,6 @@ class _AboutPageState extends State<AboutPage> {
                     const SizedBox(height: 16),
                   ],
                 )
-      ),
-    );
-  }
-}
-
-class _ForksPage extends StatelessWidget {
-  const _ForksPage();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = context.colors;
-    return AnymeXScaffold(
-      body: Column(
-        children: [
-          NestedHeader(title: context.l10n.forks),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: _forks.length,
-              itemBuilder: (context, index) {
-                final fork = _forks[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainer.opaque(0.5),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: colors.outlineVariant.withOpacity(0.35),
-                      width: 1,
-                    ),
-                  ),
-                  child: ListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    onTap: () async => launchUrlHelper(fork.repoUrl),
-                    leading: CircleAvatar(
-                      backgroundImage:
-                          CachedNetworkImageProvider(fork.devAvatarUrl),
-                      backgroundColor: colors.primaryContainer,
-                    ),
-                    title: AnymeXText(
-                      fork.name,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AnymeXText(
-                          fork.description,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.onSurface.withOpacity(0.6),
-                          ),
-                        ),
-                        AnymeXText(
-                          'by ${fork.devName}',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          icon: const Icon(HugeIcons.strokeRoundedGithub),
-                          onPressed: () async => launchUrlHelper(fork.repoUrl),
-                        ),
-                        if (fork.discordUrl != null)
-                          IconButton(
-                            icon: const Icon(HugeIcons.strokeRoundedDiscord),
-                            onPressed: () async =>
-                                launchUrlHelper(fork.discordUrl!),
-                          ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
       ),
     );
   }

@@ -479,18 +479,46 @@ class AnymeXScaffold extends StatelessWidget {
     required Alignment begin,
     required Alignment end,
   }) {
+    // Veyra canvas: near-black with two faint violet light leaks (top-right
+    // and bottom-left) and a gentle darkening toward the bottom, matching the
+    // VeyraBackground used across the Veyra iOS app.
     return RepaintBoundary(
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              theme.surface.opaque(0.3),
-              theme.primary.opaque(0.4),
-            ],
-            begin: begin,
-            end: end,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(0.76, -1.08),
+                radius: 1.15,
+                colors: const [Color(0x4D3B2A8C), Color(0x003B2A8C)],
+                stops: const [0.0, 1.0],
+              ),
+            ),
           ),
-        ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(-0.96, 0.68),
+                radius: 1.05,
+                colors: const [Color(0x52231A4D), Color(0x00231A4D)],
+                stops: const [0.0, 1.0],
+              ),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.center,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withValues(alpha: 0.20),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

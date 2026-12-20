@@ -1,21 +1,15 @@
 import 'package:anymex/constants/branding.dart';
-import 'package:anymex/database/data_keys/keys.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Shows the Veyra credits popup once per [VeyraBranding.creditsVersion].
+/// Shows the Veyra credits popup every time the app opens.
 ///
-/// Credits: JohnThe3rd and @naaepx on X.
+/// Credits: JohnThe3rd, @naaepx on X, and Kyuuuz for the design.
 Future<bool> showVeyraCreditsDialog(BuildContext context) async {
-  if (General.veyraCreditsSeenVersion.get<String>('') ==
-      VeyraBranding.creditsVersion) {
-    return false;
-  }
-  General.veyraCreditsSeenVersion.set(VeyraBranding.creditsVersion);
   await showDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierColor: Colors.black.withValues(alpha: 0.74),
+    barrierColor: Colors.black.withValues(alpha: 0.78),
     builder: (dialogContext) => const _VeyraCreditsDialog(),
   );
   return true;
@@ -45,15 +39,15 @@ class _VeyraCreditsDialog extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF1C1438), VeyraBranding.black],
+              colors: [Color(0xFF121118), VeyraBranding.black],
             ),
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: VeyraBranding.violet.withValues(alpha: 0.45),
+              color: VeyraBranding.violet.withValues(alpha: 0.38),
             ),
             boxShadow: [
               BoxShadow(
-                color: VeyraBranding.violet.withValues(alpha: 0.35),
+                color: VeyraBranding.violet.withValues(alpha: 0.28),
                 blurRadius: 44,
                 spreadRadius: 2,
               ),
@@ -65,7 +59,7 @@ class _VeyraCreditsDialog extends StatelessWidget {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(24),
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 28, 24, 22),
@@ -73,14 +67,12 @@ class _VeyraCreditsDialog extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 112,
-                      height: 112,
+                      width: 104,
+                      height: 104,
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFF0C0918),
+                        borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: VeyraBranding.violet.withValues(alpha: 0.55),
-                          width: 1.5,
+                          color: Colors.white.withValues(alpha: 0.08),
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -91,41 +83,41 @@ class _VeyraCreditsDialog extends StatelessWidget {
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Image.asset(
-                        'assets/images/logo_transparent.webp',
+                        'assets/images/logo.png',
                         fit: BoxFit.cover,
                       ),
                     ),
                     const SizedBox(height: 18),
                     const Text(
-                      VeyraBranding.appName,
+                      'VEYRA',
                       style: TextStyle(
                         fontFamily: 'Linotte',
                         fontSize: 30,
                         fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 0.6,
+                        color: VeyraBranding.textPrimary,
+                        letterSpacing: 5.0,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       VeyraBranding.tagline,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'Linotte',
-                        fontSize: 13,
-                        color: VeyraBranding.violetSoft.withValues(alpha: 0.85),
-                        letterSpacing: 0.3,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: VeyraBranding.textSecondary,
+                        letterSpacing: 2.6,
                       ),
                     ),
                     const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 16),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: VeyraBranding.violet.withValues(alpha: 0.12),
+                        color: VeyraBranding.surface,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: VeyraBranding.violet.withValues(alpha: 0.32),
+                          color: Colors.white.withValues(alpha: 0.07),
                         ),
                       ),
                       child: Column(
@@ -135,7 +127,7 @@ class _VeyraCreditsDialog extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.auto_awesome_rounded,
-                                size: 15,
+                                size: 14,
                                 color: VeyraBranding.violetSoft,
                               ),
                               SizedBox(width: 6),
@@ -151,52 +143,86 @@ class _VeyraCreditsDialog extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
+                          _creditLine(
+                            Icons.palette_rounded,
+                            'Thank you to Kyuuuz for the design 💗',
+                          ),
+                          const SizedBox(height: 8),
+                          _creditLine(
+                            Icons.favorite_rounded,
+                            'Thank you to JohnThe3rd 💗',
+                          ),
+                          const SizedBox(height: 12),
                           const Text(
-                            'Credits to JohnThe3rd\nand @naaepx on X',
+                            'Created by @JohnThe3rd-naaep',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Linotte',
-                              fontSize: 18,
+                              fontSize: 12.5,
                               fontWeight: FontWeight.w700,
-                              height: 1.3,
-                              color: Colors.white,
+                              color: VeyraBranding.textPrimary,
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Thanks for using Veyra. Follow along on X for updates.',
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Updates on X · ${VeyraBranding.xHandle}',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'Linotte',
                               fontSize: 12,
-                              height: 1.35,
-                              color: Colors.white.withValues(alpha: 0.62),
+                              fontWeight: FontWeight.w600,
+                              color: VeyraBranding.violetSoft,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 20),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            VeyraBranding.violetDeep,
+                            VeyraBranding.violetBright,
+                            Color(0xFFA78BFA),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.16),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: VeyraBranding.violet.withValues(alpha: 0.35),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
                       child: ElevatedButton.icon(
                         onPressed: _openX,
-                        icon: const Icon(Icons.alternate_email_rounded,
-                            size: 18),
+                        icon: const Icon(
+                          Icons.alternate_email_rounded,
+                          size: 18,
+                          color: Colors.white,
+                        ),
                         label: const Text('Follow @naaepx on X'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VeyraBranding.violet,
+                          backgroundColor: Colors.transparent,
+                          shadowColor: Colors.transparent,
                           foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(48),
                           elevation: 0,
-                          textStyle: const TextStyle(
-                            fontFamily: 'Linotte',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
+                          ),
+                          textStyle: const TextStyle(
+                            fontFamily: 'Linotte',
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -204,33 +230,25 @@ class _VeyraCreditsDialog extends StatelessWidget {
                     const SizedBox(height: 10),
                     SizedBox(
                       width: double.infinity,
-                      height: 46,
+                      height: 48,
                       child: OutlinedButton(
                         onPressed: () => Navigator.of(context).pop(),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
+                          backgroundColor: VeyraBranding.surface,
+                          foregroundColor: VeyraBranding.violetLavender,
                           side: BorderSide(
-                            color: Colors.white.withValues(alpha: 0.18),
+                            color: Colors.white.withValues(alpha: 0.10),
                           ),
                           textStyle: const TextStyle(
                             fontFamily: 'Linotte',
-                            fontSize: 14,
+                            fontSize: 14.5,
                             fontWeight: FontWeight.w600,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: const Text('Continue'),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'Forked from ${VeyraBranding.upstreamName} by ${VeyraBranding.upstreamAuthor}',
-                      style: TextStyle(
-                        fontFamily: 'Linotte',
-                        fontSize: 11,
-                        color: Colors.white.withValues(alpha: 0.45),
+                        child: const Text('Continue to Veyra'),
                       ),
                     ),
                   ],
@@ -240,6 +258,28 @@ class _VeyraCreditsDialog extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _creditLine(IconData icon, String text) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, size: 13, color: VeyraBranding.violetSoft),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Linotte',
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+              color: VeyraBranding.textPrimary,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

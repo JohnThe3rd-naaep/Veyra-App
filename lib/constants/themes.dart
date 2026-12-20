@@ -4,8 +4,9 @@ import 'package:flutter/cupertino.dart';
 
 const Color seedColor = VeyraBranding.violet;
 
-/// Builds the dark scheme used across Veyra: a violet seed (purple highlights)
-/// with near-black, purple-tinted surfaces.
+/// Builds the dark scheme used across Veyra: a violet accent (#7C5CFF) on a
+/// near-black #07060B canvas with flat neutral cards (#121118) and a soft
+/// lilac/lavender text ramp — the same look as the Veyra iOS app.
 ColorScheme darkSchemeFromSeed(
   Color seed, {
   DynamicSchemeVariant variant = DynamicSchemeVariant.tonalSpot,
@@ -16,9 +17,25 @@ ColorScheme darkSchemeFromSeed(
     dynamicSchemeVariant: variant,
   );
   return base.copyWith(
+    primary: VeyraBranding.violet,
+    onPrimary: Colors.white,
+    primaryContainer: VeyraBranding.violetDeep,
+    onPrimaryContainer: VeyraBranding.violetLavender,
+    secondary: VeyraBranding.violetSoft,
+    onSecondary: VeyraBranding.black,
+    secondaryContainer: VeyraBranding.surfaceHigh,
+    onSecondaryContainer: VeyraBranding.violetLavender,
+    tertiary: VeyraBranding.violetLavender,
+    onTertiary: VeyraBranding.black,
     surface: VeyraBranding.surfaceLow,
+    onSurface: VeyraBranding.textPrimary,
+    onSurfaceVariant: VeyraBranding.textSecondary,
+    outline: VeyraBranding.textTertiary,
+    outlineVariant: VeyraBranding.surfaceHigh,
+    error: VeyraBranding.danger,
+    onError: VeyraBranding.black,
     surfaceContainerLowest: VeyraBranding.black,
-    surfaceContainerLow: VeyraBranding.surfaceLow,
+    surfaceContainerLow: VeyraBranding.surfaceLift,
     surfaceContainer: VeyraBranding.surface,
     surfaceContainerHigh: VeyraBranding.surfaceHigh,
     surfaceContainerHighest: VeyraBranding.surfaceHighest,

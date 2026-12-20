@@ -94,10 +94,9 @@ jobs:
           body: |
             Veyra for iOS (unsigned IPA: `Veyra-${{ inputs.tag }}.ipa`), built from commit `${{ github.sha }}`.
 
-            - App name: **Veyra** (purple / black theme, new V ribbon logo)
+            - App name: **Veyra** (deep-purple / black-glow theme, luminous V monogram icon)
             - Bundle ID: `com.johnthe3rd.veyra`
-            - Credits: **JohnThe3rd** and **@naaepx on X**
-            - Based on AnymeX by Ryan Yuuki (MIT License)
+            - Credits: **JohnThe3rd** and **@naaepx on X** · design by **Kyuuuz**
 
             **Install:** This IPA is unsigned — sign it with your own certificate using AltStore, SideStore, Sideloadly, Feather, or ESign.
           files: dist/Veyra-${{ inputs.tag }}.ipa
