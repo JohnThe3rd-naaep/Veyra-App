@@ -14,7 +14,7 @@ class VeyraBranding {
   static const String maintainer = 'JohnThe3rd';
   static const String xHandle = '@naaepx';
   static const String xUrl = 'https://x.com/naaepx';
-  static const String githubUrl = 'https://github.com/JohnThe3rd-naaep/AnymeX';
+  static const String githubUrl = 'https://github.com/JohnThe3rd-naaep/Veyra-App';
   static const String upstreamName = 'AnymeX';
   static const String upstreamAuthor = 'Ryan Yuuki';
   static const String upstreamUrl = 'https://github.com/RyanYuuki/AnymeX';

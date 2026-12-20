@@ -675,7 +675,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                   ],
                 }
               }
@@ -711,7 +711,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 DiscordButton(label: 'View Anime', url: anilistUrl),
                 const DiscordButton(
                   label: 'Watch on Veyra',
-                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                  url: 'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                 ),
               ],
             ),
@@ -792,7 +792,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                   ],
                 }
               }
@@ -822,7 +822,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 DiscordButton(label: 'View Anime', url: anilistUrl),
                 const DiscordButton(
                   label: 'Watch on Veyra',
-                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                  url: 'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                 ),
               ],
             ),
@@ -929,7 +929,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                   ],
                 }
               }
@@ -959,7 +959,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 DiscordButton(label: 'View Manga', url: anilistUrl),
                 const DiscordButton(
                   label: 'Read on Veyra',
-                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                  url: 'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                 ),
               ],
             ),
@@ -1050,7 +1050,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 'metadata': {
                   'button_urls': [
                     anilistUrl,
-                    'https://github.com/JohnThe3rd-naaep/AnymeX',
+                    'https://github.com/JohnThe3rd-naaep/Veyra-App',
                   ],
                 }
               }
@@ -1080,7 +1080,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 DiscordButton(label: 'View $type', url: anilistUrl),
                 const DiscordButton(
                   label: 'Watch on Veyra',
-                  url: 'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                  url: 'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                 ),
               ],
             ),
@@ -1166,7 +1166,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
                 ],
                 'metadata': {
                   'button_urls': [
-                    'https://github.com/JohnThe3rd-naaep/AnymeX/',
+                    'https://github.com/JohnThe3rd-naaep/Veyra-App/',
                   ],
                 }
               }
@@ -1231,7 +1231,7 @@ class DiscordRPCController extends GetxController with WidgetsBindingObserver {
   }
 
   String _getAppIconUrl() {
-    return 'https://raw.githubusercontent.com/JohnThe3rd-naaep/AnymeX/main/assets/images/logo.png';
+    return 'https://raw.githubusercontent.com/JohnThe3rd-naaep/Veyra-App/main/assets/images/logo.png';
   }
 
   Future<void> pause() async {

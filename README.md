@@ -8,7 +8,7 @@
   Credits to **JohnThe3rd** and **[@naaepx on X](https://x.com/naaepx)**.
 
   [![X: @naaepx](https://img.shields.io/badge/X-@naaepx-000000?logo=x&logoColor=white)](https://x.com/naaepx)
-  [![GitHub: JohnThe3rd-naaep](https://img.shields.io/badge/GitHub-JohnThe3rd--naaep-181717?logo=github&logoColor=white)](https://github.com/JohnThe3rd-naaep/AnymeX)
+  [![GitHub: JohnThe3rd-naaep](https://img.shields.io/badge/GitHub-JohnThe3rd--naaep-181717?logo=github&logoColor=white)](https://github.com/JohnThe3rd-naaep/Veyra-App)
 
   </div>
 
