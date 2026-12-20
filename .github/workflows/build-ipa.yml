@@ -1,0 +1,62 @@
+name: Build Veyra iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ios-unsigned:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: "adopt"
+          java-version: "17"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          cache: true
+
+      - name: Create .env asset
+        run: |
+          # .env is bundled as an asset by pubspec.yaml. The upstream API keys
+          # are repository secrets that are not copied to forks, so build with
+          # an empty .env (app still runs; optional integrations stay disabled).
+          touch .env
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Build iOS (release, no codesign)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          test -d "$APP_PATH"
+          rm -rf Payload dist
+          mkdir -p Payload dist
+          cp -R "$APP_PATH" Payload/Runner.app
+          zip -qry "dist/Veyra-iOS-unsigned.ipa" Payload
+          rm -rf Payload
+          ls -lh dist/
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veyra-ios-ipa
+          path: dist/Veyra-iOS-unsigned.ipa
+          if-no-files-found: error
