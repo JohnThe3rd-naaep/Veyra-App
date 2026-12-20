@@ -35,7 +35,7 @@
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
             <key>CFBundleURLName</key>
-            <string>com.ryan.anymex</string>
+            <string>com.johnthe3rd.veyra</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>anymex</string>

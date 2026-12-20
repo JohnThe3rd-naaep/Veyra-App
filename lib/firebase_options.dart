@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '655963122485',
     projectId: 'anymex-ryan7',
     storageBucket: 'anymex-ryan7.firebasestorage.app',
-    iosBundleId: 'com.ryan.anymex',
+    iosBundleId: 'com.johnthe3rd.veyra',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -73,7 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '655963122485',
     projectId: 'anymex-ryan7',
     storageBucket: 'anymex-ryan7.firebasestorage.app',
-    iosBundleId: 'com.ryan.anymex',
+    iosBundleId: 'com.johnthe3rd.veyra',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

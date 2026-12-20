@@ -8,7 +8,7 @@
 PRODUCT_NAME = Veyra
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.ryan.anymex
+PRODUCT_BUNDLE_IDENTIFIER = com.johnthe3rd.veyra
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2024 com.example. All rights reserved.

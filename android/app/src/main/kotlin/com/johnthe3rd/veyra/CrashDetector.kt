@@ -1,4 +1,4 @@
-package com.ryan.anymex
+package com.johnthe3rd.veyra
 
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo

@@ -4,13 +4,12 @@ import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
-    id("com.google.gms.google-services")
     id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
-    namespace = "com.ryan.anymex"
+    namespace = "com.johnthe3rd.veyra"
     compileSdk = 37
     ndkVersion = "28.2.13676358"
 
@@ -45,7 +44,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ryan.anymex"
+        applicationId = "com.johnthe3rd.veyra"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
